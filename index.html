@@ -619,7 +619,7 @@ body:has(.crane-descent) main,body:has(.crane-descent) footer{z-index:2!importan
 
 <header class="top"><div class="wrap nav">
 <a class="brand" href="#top"><img class="brand-logo" src="https://static.tildacdn.com/tild6334-3733-4366-b838-323164656463/photo.png" alt="Логотип РемКранСервис"><span>РЕМКРАНСЕРВИС<small>ИНЖЕНЕРИЯ НАДЁЖНОСТИ</small></span></a>
-<nav class="links"><a href="#services">Направления</a><a href="equipment.html">С чем работаем</a><a href="#approach">Подход</a><a href="#process">Как работаем</a><a href="#model">Устройство крана</a><a href="#contact">Контакты</a></nav>
+<nav class="links"><a href="#services">Направления</a><a href="equipment.html">С чем работаем</a><a href="#approach">Подход</a><a href="#process">Как работаем</a><a href="#model">Устройство крана</a><a href="#contact-details" class="nav-contacts-link">Контакты</a></nav>
 <div class="nav-right"><a class="phone header-phone" href="tel:+79286091640">+7 (928) 609-16-40</a><a class="btn" href="#contact">Оставить заявку <span>↗</span></a></div>
 </div></header>
 <div class="detail-modal" id="competency-modal" aria-hidden="true"><div class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button class="detail-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">Компетенции РемКранСервис</div><h2 id="detail-title"></h2><p id="detail-description"></p><ul id="detail-list"></ul><div class="detail-actions"><a class="btn" id="detail-apply" href="#contact">Оставить заявку ↗</a><button class="btn dark" id="detail-dismiss" type="button">Закрыть</button></div></div></div>
@@ -811,6 +811,42 @@ body{
 </main>
 <footer class="footer"><div class="wrap foot"><a class="brand" href="#top"><span class="mark">РК</span><span>РЕМКРАНСЕРВИС<small>ИНЖЕНЕРИЯ НАДЁЖНОСТИ</small></span></a><span>© <b>РемКранСервис</b> · Таганрог · <a href="mailto:info@remcranes.ru">info@remcranes.ru</a></span><a href="#top">Наверх ↑</a></div></footer>
 <div class="mobile-cta"><a class="btn" href="#contact">Оставить заявку ↗</a></div>
+
+
+<div class="contacts-modal" id="contacts-modal" aria-hidden="true">
+ <div class="contacts-dialog" role="dialog" aria-modal="true" aria-labelledby="contacts-modal-title">
+  <button class="contacts-close" type="button" aria-label="Закрыть окно">×</button>
+  <div class="eyebrow">РемКранСервис · Всегда на связи</div>
+  <h2 id="contacts-modal-title">Контакты</h2>
+  <p class="contacts-lead">Свяжитесь с нами удобным способом — обсудим вашу технику и задачу.</p>
+  <div class="contacts-grid">
+   <a class="contact-tile" href="tel:+79286091640"><span>Телефон</span><strong>+7 (928) 609-16-40</strong><small>Позвонить в РемКранСервис ↗</small></a>
+   <a class="contact-tile" href="mailto:info@remcranes.ru"><span>Электронная почта</span><strong>info@remcranes.ru</strong><small>Написать письмо ↗</small></a>
+   <div class="contact-tile"><span>Адрес</span><strong>г. Таганрог, ул. Строительная, 1</strong><small>Основная площадка компании</small></div>
+   <div class="contact-tile"><span>География работ</span><strong>Ростовская область, Мариуполь, Донецк и ДНР</strong><small>Возможность выезда уточняйте по телефону</small></div>
+  </div>
+  <div class="contacts-bottom"><span>Удобнее сразу обсудить задачу?</span><a class="btn" href="#contact">Оставить заявку ↗</a></div>
+ </div>
+</div>
+<style>
+.contacts-modal{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:22px;background:#070a08d9;backdrop-filter:blur(12px)}
+.contacts-modal.open{display:flex}
+.contacts-dialog{position:relative;width:min(760px,100%);max-height:min(88vh,820px);overflow:auto;padding:clamp(26px,5vw,48px);background:linear-gradient(140deg,#252c27,#171c19);border:1px solid #f28a3280;box-shadow:0 28px 100px #000b}
+.contacts-close{position:absolute;right:18px;top:12px;background:none;border:0;color:#f4f4ef;font-size:34px;line-height:1;cursor:pointer}
+.contacts-dialog h2{margin:18px 0 10px;color:#fff;font-size:clamp(36px,6vw,52px);line-height:1.05;letter-spacing:-.04em}
+.contacts-lead{margin:0 0 26px;color:#c1c9c2;font-size:15px;line-height:1.7}
+.contacts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.contact-tile{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:132px;padding:19px;background:#ffffff08;border:1px solid #ffffff20;transition:.2s}
+a.contact-tile:hover{border-color:#f28a32;background:#f28a3212}
+.contact-tile>span{color:#f5a45e;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.contact-tile strong{color:#fff;font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+.contact-tile small{margin-top:auto;color:#aab4ab;font-size:12px;line-height:1.5}
+.contacts-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:22px;padding-top:20px;border-top:1px solid #ffffff20;color:#c3ccc4;font-size:13px}
+@media(max-width:600px){.contacts-modal{padding:10px}.contacts-dialog{padding:28px 18px 20px}.contacts-grid{grid-template-columns:1fr;gap:9px}.contact-tile{min-height:0;padding:15px}.contact-tile strong{font-size:15px}.contacts-bottom{align-items:stretch;flex-direction:column}.contacts-bottom .btn{width:100%}}
+</style>
+<script>
+(()=>{const modal=document.getElementById('contacts-modal');if(!modal)return;const closeButton=modal.querySelector('.contacts-close');function open(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(location.hash==='#contact-details')history.replaceState(null,'',location.pathname+location.search)}document.querySelectorAll('.nav-contacts-link').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();open();if(location.hash!=='#contact-details')history.replaceState(null,'','#contact-details')}));if(location.hash==='#contact-details')open();closeButton.addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()})})();
+</script>
 
 <div class="lead-modal" id="lead-modal" aria-hidden="true">
  <div class="lead-dialog" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title">
