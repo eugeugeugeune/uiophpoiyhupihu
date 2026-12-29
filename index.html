@@ -86,6 +86,37 @@ body:has(.crane-descent) main,body:has(.crane-descent) footer{position:relative;
 #crane-view{position:absolute;inset:0;min-height:380px;width:100%;height:100%;z-index:1}
 #crane-view canvas{display:block;width:100%;height:100%;outline:none;touch-action:pan-y}
 .stage-fallback{z-index:5;pointer-events:none}
+ 
+/* Real equipment imagery and a tighter competency layout */
+.hero-visual{position:absolute;z-index:1;right:4%;top:7%;width:min(43%,620px);height:86%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.hero-visual img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 42px #0009);opacity:.94}
+.hero:after{background:linear-gradient(90deg,#191c1a 0%,#191c1aeF 38%,#191c1a44 100%);opacity:1;mix-blend-mode:normal}
+.photo-showcase{padding:76px 0 84px;background:#202522;border-bottom:1px solid var(--line)}
+.photo-showcase-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}
+.photo-showcase-head h2{font:700 clamp(30px,4vw,48px)/1 "Space Grotesk";letter-spacing:-.06em;margin:16px 0 0}
+.photo-showcase-head>span{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.photo-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px}
+.photo-card{margin:0;position:relative;min-height:250px;overflow:hidden;background:#171b18;border:1px solid #ffffff12}
+.photo-card img{display:block;width:100%;height:100%;min-height:250px;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1);filter:saturate(.82) contrast(1.05)}
+.photo-card:hover img{transform:scale(1.045);filter:saturate(1) contrast(1.06)}
+.photo-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#090c0be0);pointer-events:none}
+.photo-card figcaption{position:absolute;z-index:1;left:20px;bottom:17px;font:700 13px "Space Grotesk";letter-spacing:-.02em}
+.competencies{padding:86px 0 92px}
+.competencies .section-head{margin-bottom:30px}
+.accent-text{color:var(--lime)}
+.compact-services{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.compact-services .service{min-height:104px;padding:17px 48px 17px 18px;display:grid;grid-template-columns:28px 42px minmax(0,1fr);align-items:center;gap:12px;background:linear-gradient(110deg,#242a26,#202522);border-color:#ffffff12;transition:background .22s,border-color .22s,transform .22s}
+.compact-services .service:hover{transform:translateY(-2px);background:#2b302b;border-color:#f28a3280}
+.compact-services .service-num{font-size:10px;color:var(--lime);letter-spacing:.08em}
+.compact-services .service-icon{width:40px;height:40px;margin:0;font-size:18px;border-color:#f28a324d;background:#f28a320b}
+.compact-services .service-copy h3{font-size:15px;line-height:1.25;margin:0 0 4px;letter-spacing:-.025em}
+.compact-services .service-copy p{font-size:10px;line-height:1.45;max-width:none;color:#929b93}
+.compact-services .arrow{right:17px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--lime)}
+.competencies-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:18px;padding-top:16px;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.competencies-foot a{color:var(--lime);font-weight:800;letter-spacing:.04em}
+.competencies-foot b{font-size:16px;margin-left:8px}
+@media(max-width:850px){.hero-visual{right:-5%;width:48%;opacity:.58}.photo-grid{grid-template-columns:1fr 1fr}.photo-card-large{grid-row:span 2}.compact-services{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.hero-visual{right:-20%;top:17%;width:78%;height:65%;opacity:.25}.hero:after{background:linear-gradient(90deg,#191c1af5,#191c1ab8)}.photo-showcase{padding:58px 0}.photo-showcase-head{display:block}.photo-showcase-head>span{display:block;margin-top:14px}.photo-grid{grid-template-columns:1fr 1fr;gap:8px}.photo-card,.photo-card img{min-height:150px}.photo-card-large{grid-row:auto;grid-column:span 2}.competencies{padding:64px 0}.compact-services{grid-template-columns:1fr;gap:8px}.compact-services .service{min-height:82px;padding:13px 42px 13px 13px;grid-template-columns:23px 36px minmax(0,1fr);gap:9px}.compact-services .service-icon{width:34px;height:34px}.compact-services .service-copy h3{font-size:13px}.compact-services .service-copy p{font-size:9px}.competencies-foot{align-items:flex-start;gap:14px;flex-direction:column}.hero-stamp{display:none}}
 </style>
 </head>
 <body>
@@ -127,21 +158,24 @@ body:has(.crane-descent) main,body:has(.crane-descent) footer{position:relative;
 <p>Ремонт и техническое обслуживание грузоподъёмной техники и гидравлических подъёмных механизмов. От автокранов и автовышек до специальных подъёмных установок.</p>
 <div class="hero-actions"><a class="btn" href="#contact">Обсудить задачу <span>↗</span></a><a class="btn dark" href="#services">Наши направления <span>↓</span></a></div>
 <div class="hero-meta"><div class="meta"><strong>01 / 04</strong><span>Инженерный подход</span></div><div class="meta"><strong>24/7*</strong><span>Заявка на сервис</span></div><div class="meta"><strong>Таганрог</strong><span>Базируемся здесь</span></div></div>
-</div></div><div class="hero-stamp"><div><b>РКС</b>ТЕХНИКА<br>ПОД КОНТРОЛЕМ</div></div></section>
+</div><div class="hero-visual"><img src="https://static.tildacdn.com/tild3462-3563-4466-b462-313164383734/___.png" alt="Автокран — техника РемКранСервис" loading="eager"></div></div><div class="hero-stamp"><div><b>РКС</b>ТЕХНИКА<br>ПОД КОНТРОЛЕМ</div></div></section>
 <div class="ticker"><div class="wrap ticker-in"><div><span>✳</span> Точность диагностики</div><div><span>✳</span> Ответственный ремонт</div><div><span>✳</span> Техническая дисциплина</div><div><span>✳</span> Надёжность в работе</div></div></div>
-<section class="section" id="services"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Компетенции</div><h2>Работаем со сложной<br>техникой и задачами.</h2></div><p>Подбираем решение под тип оборудования, характер неисправности и условия эксплуатации. Состав работ определяем после уточнения задачи и диагностики. На официальном сайте компании также заявлена бесплатная первичная диагностика — условия согласуются при обращении.</p></div>
-<div class="services">
-<article class="service"><span class="service-num">01 / CRANE SERVICE</span><span class="arrow">↗</span><div class="service-icon">⌁</div><h3>Ремонт крановой техники</h3><p>Поиск неисправностей, оценка состояния узлов и организация ремонтных работ.</p></article>
-<article class="service"><span class="service-num">02 / HYDRAULICS</span><span class="arrow">↗</span><div class="service-icon">◈</div><h3>Гидравлические системы</h3><p>Диагностика и обслуживание гидравлических компонентов и систем управления.</p></article>
-<article class="service"><span class="service-num">03 / MAINTENANCE</span><span class="arrow">↗</span><div class="service-icon">⟳</div><h3>Техническое обслуживание</h3><p>Плановые работы для поддержания исправности и снижения риска простоев.</p></article>
-<article class="service"><span class="service-num">04 / MOBILE TEAM</span><span class="arrow">↗</span><div class="service-icon">↗</div><h3>Выездная диагностика</h3><p>Возможность обсудить выезд специалиста и первичную оценку неисправности.</p></article>
-<article class="service"><span class="service-num">05 / INDUSTRIAL</span><span class="arrow">↗</span><div class="service-icon">▦</div><h3>Промышленное оборудование</h3><p>Технические задачи предприятий, где важны безопасность и рабочая готовность.</p></article>
-<article class="service"><span class="service-num">06 / ENGINEERING</span><span class="arrow">↗</span><div class="service-icon">⌘</div><h3>Инженерная консультация</h3><p>Помогаем определить следующий шаг: диагностика, обслуживание или ремонт.</p></article>
-</div><div class="services" style="margin-top:14px"><article class="service"><span class="service-num">07 / INDUSTRIAL SAFETY</span><span class="arrow">↗</span><div class="service-icon">⌖</div><h3>Экспертиза промышленной безопасности</h3><p>Работы по экспертизе промышленной безопасности для соответствующего оборудования и объектов.</p></article>
-<article class="service"><span class="service-num">08 / STEELWORK</span><span class="arrow">↗</span><div class="service-icon">⌁</div><h3>Сварка стрел башенных кранов</h3><p>Высокоточные сварочные работы металлоконструкций стрел башенных кранов.</p></article>
-<article class="service"><span class="service-num">09 / SAFETY & CONTROL</span><span class="arrow">↗</span><div class="service-icon">◉</div><h3>Приборы безопасности и радиоуправление</h3><p>Установка приборов безопасности, систем радиоуправления и считывание информации с регистраторов параметров.</p></article>
-<article class="service"><span class="service-num">10 / ENGINEERING DESIGN</span><span class="arrow">↗</span><div class="service-icon">⌗</div><h3>Крепления башенных кранов</h3><p>Проектирование и производство креплений башенных кранов.</p></article>
-</div></div></section>
+<section class="section competencies" id="services"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">Компетенции</div><h2>Вся экспертиза.<br><span class="accent-text">В одном месте.</span></h2></div><p>От диагностики и ремонта до инженерных решений, безопасности и оснащения. Выберите направление — откроем подробности и поможем оформить заявку.</p></div>
+<div class="services compact-services">
+<article class="service"><span class="service-num">01</span><div class="service-icon">⌁</div><div class="service-copy"><h3>Ремонт крановой техники</h3><p>Автокраны, башенные, мостовые и другие краны.</p></div><span class="arrow">↗</span></article>
+<article class="service"><span class="service-num">02</span><div class="service-icon">◈</div><div class="service-copy"><h3>Гидравлические системы</h3><p>Диагностика, поиск неисправностей и обслуживание.</p></div><span class="arrow">↗</span></article>
+<article class="service"><span class="service-num">03</span><div class="service-icon">⟳</div><div class="service-copy"><h3>Техническое обслуживание</h3><p>Плановый сервис и профилактика простоев.</p></div><span class="arrow">↗</span></article>
+<article class="service"><span class="service-num">04</span><div class="service-icon">↗</div><div class="service-copy"><h3>Выездная диагностика</h3><p>Первичная оценка техники на месте эксплуатации.</p></div><span class="arrow">↗</span></article>
+<article class="service"><span class="service-num">05</span><div class="service-icon">▦</div><div class="service-copy"><h3>Промышленное оборудование</h3><p>Технические задачи предприятий и спецтехники.</p></div><span class="arrow">↗</span></article>
+<article class="service"><span class="service-num">06</span><div class="service-icon">⌘</div><div class="service-copy"><h3>Инженерная консультация</h3><p>Подбор рационального решения под вашу задачу.</p></div><span class="arrow">↗</span></article>
+<article class="service"><span class="service-num">07</span><div class="service-icon">⌖</div><div class="service-copy"><h3>Экспертиза промбезопасности</h3><p>Работы для соответствующего оборудования и объектов.</p></div><span class="arrow">↗</span></article>
+<article class="service"><span class="service-num">08</span><div class="service-icon">⚒</div><div class="service-copy"><h3>Сварка стрел башенных кранов</h3><p>Высокоточные работы по металлоконструкциям.</p></div><span class="arrow">↗</span></article>
+<article class="service"><span class="service-num">09</span><div class="service-icon">◉</div><div class="service-copy"><h3>Приборы безопасности и радиоуправление</h3><p>Монтаж систем и считывание данных регистраторов.</p></div><span class="arrow">↗</span></article>
+<article class="service"><span class="service-num">10</span><div class="service-icon">⌗</div><div class="service-copy"><h3>Крепления башенных кранов</h3><p>Проектирование и изготовление креплений.</p></div><span class="arrow">↗</span></article>
+</div>
+<div class="competencies-foot"><span>10 направлений инженерного сервиса</span><a href="#contact">Обсудить свою задачу <b>↗</b></a></div>
+</div></section>
 <section class="manifesto" id="approach"><div class="wrap manifesto-grid"><div><div class="eyebrow">Наш принцип</div><h2>Не просто устранить симптом. Найти причину.</h2><p>Крановая техника — это точность, нагрузка и ответственность. Поэтому в основе работы — техническая оценка, понятный план действий и внимание к деталям, от которых зависит результат.</p></div><div class="manifesto-card"><strong>30+</strong><p>Лет опыта у старших специалистов по ремонту грузоподъёмной техники</p><hr><span>По информации официального сайта компании</span><p style="font-size:11px;margin:12px 0 0;color:#3f4a2d">На сайте компании также размещено предложение о бесплатной первичной диагностике. Формат выезда и объём работ уточняются при обращении.</p><a href="https://online.pubhtml5.com/bpqg/jrli/" style="display:inline-block;margin-top:16px;font-size:11px;font-weight:800;text-decoration:underline">Презентация компании ↗</a></div></div></section>
 <section class="section" id="process"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Порядок работы</div><h2>От первого сигнала<br>до ясного решения.</h2></div><p>Без лишней неопределённости. Сначала собираем информацию, затем согласуем дальнейшие действия.</p></div><div class="process">
 <div class="step"><b>01 / ЗАПРОС</b><h3>Расскажите о задаче</h3><p>Тип техники, симптомы, условия и срочность обращения.</p></div>
