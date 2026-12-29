@@ -1112,28 +1112,33 @@ a.contact-tile:hover{border-color:#f28a32;background:#f28a3212}
 </div>
 
 
-<script>
-(function(){
+<script id="reliable-lead-modal-controller">
+(()=>{
  const modal=document.getElementById('lead-modal');
  const form=document.getElementById('lead');
  const slot=document.getElementById('lead-modal-form-slot');
+ if(!modal||!form||!slot){console.error('Lead modal initialization failed: missing modal/form/slot');return;}
+ /* Keep the fixed dialog outside animated/transformed page wrappers. */
+ document.documentElement.appendChild(modal);
+ if(form.parentElement!==slot)slot.appendChild(form);
  const closeButton=modal.querySelector('.lead-modal-close');
- if(form&&slot)slot.appendChild(form);
  function openLead(){
   modal.classList.add('open');modal.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
-  setTimeout(()=>{const first=form&&form.querySelector('input');if(first)first.focus({preventScroll:true});},80);
+  setTimeout(()=>{const first=form.querySelector('input');if(first)first.focus({preventScroll:true});},80);
  }
- window.openLeadModal=openLead;
  function closeLead(){
   modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
   document.body.style.overflow='';
  }
+ window.openLeadModal=openLead;
+ /* Capture CTA clicks before page-transition or card handlers can swallow them. */
  document.addEventListener('click',function(e){
-  const link=e.target.closest('a[href="#contact"]');
+  const link=e.target instanceof Element?e.target.closest('a[href="#contact"],a[data-open-lead]'):null;
   if(!link)return;
-  e.preventDefault();openLead();
- });
+  e.preventDefault();e.stopImmediatePropagation();
+  openLead();
+ },true);
  closeButton.addEventListener('click',closeLead);
  modal.addEventListener('click',e=>{if(e.target===modal)closeLead()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeLead()});
