@@ -698,6 +698,41 @@ html{scroll-behavior:smooth}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body,body::after{animation:none!important;transition:none!important}}
 </style>
+<style id="full-length-dynamic-right-crane">
+/* Full-page right-side crane: one continuous structure from header to footer. */
+body:has(.crane-descent){position:relative!important}
+.crane-descent{
+ position:absolute!important;z-index:1!important;right:clamp(10px,3.2vw,58px)!important;
+ top:0!important;bottom:0!important;height:auto!important;width:clamp(145px,18vw,270px)!important;
+ opacity:.31!important;pointer-events:none!important;overflow:visible!important;
+ transform:perspective(1100px) rotateY(calc(-12deg + var(--crane-progress)*7deg)) rotateZ(calc(var(--crane-progress)*-1.2deg)) scale(calc(1 + var(--crane-progress)*.045))!important;
+ transform-origin:50% 50%!important;filter:drop-shadow(0 0 22px #f28a3228)!important;will-change:transform;
+}
+.crane-descent svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
+.crane-descent .mast-frame{transform:translateY(calc(var(--crane-progress)*-105px))!important}
+.crane-descent .crane-head{transform:translateY(calc(var(--crane-progress)*260px)) rotate(calc(var(--crane-progress)*-5deg))!important}
+.crane-descent .scan-beam{transform:translateY(calc(var(--crane-progress)*900px))!important;animation:fullCraneScan 5.5s ease-in-out infinite alternate}
+.crane-descent .travel-mark{stroke-dasharray:6 16!important;animation:craneDash 2.2s linear infinite!important}
+.crane-descent .level-lights circle{animation:craneLightPulse 2.8s ease-in-out infinite alternate}
+.crane-descent .level-lights circle:nth-child(2){animation-delay:.45s}
+.crane-descent .level-lights circle:nth-child(3){animation-delay:.9s}
+.crane-descent .level-lights circle:nth-child(4){animation-delay:1.35s}
+@keyframes fullCraneScan{from{opacity:.28}to{opacity:1}}
+@keyframes craneLightPulse{from{opacity:.28}to{opacity:1;filter:drop-shadow(0 0 9px #f28a32)}}
+body:has(.crane-descent) main,body:has(.crane-descent) footer{position:relative!important;z-index:2!important}
+@media(max-width:850px){
+ .crane-descent{right:3px!important;width:clamp(76px,19vw,112px)!important;opacity:.2!important;
+ transform:translate3d(0,0,0) scale(1)!important;filter:drop-shadow(0 0 12px #f28a3220)!important}
+ .crane-descent .crane-head{transform:translateY(calc(var(--crane-progress)*180px))!important}
+}
+@media(max-width:540px){
+ .crane-descent{right:0!important;width:76px!important;opacity:.15!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .crane-descent,.crane-descent *{animation:none!important;transition:none!important}
+ .crane-descent{transform:none!important}
+}
+</style>
 </head>
 <body>
 
