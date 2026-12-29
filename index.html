@@ -1234,5 +1234,11 @@ modal.querySelector('.practice-close').addEventListener('click',close);document.
  .crane-stage .stage-actions{bottom:10px!important;right:8px!important}
  .crane-stage .stage-actions button{min-height:38px!important;padding:8px 10px!important}
 }
+
+/* Four-model selector: keep every crane model accessible without covering stage controls */
+.crane-stage .model-selector{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:calc(100% - 44px)!important;gap:7px!important}
+.crane-stage .model-choice{min-width:0!important;white-space:nowrap!important;text-align:center!important;padding:10px 8px!important;font-size:9px!important}
+@media(max-width:850px){.crane-stage .model-selector{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:calc(100% - 24px)!important;top:96px!important;left:12px!important}.crane-stage .model-choice{font-size:9px!important}}
+@media(max-width:540px){.crane-stage .model-selector{top:83px!important;left:10px!important;right:10px!important;max-width:none!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}.crane-stage .model-choice{padding:8px 6px!important;font-size:8px!important}}
 </style>
 </body></html>
