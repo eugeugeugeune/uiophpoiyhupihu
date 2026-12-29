@@ -1047,10 +1047,9 @@ function setVisualMode(mode){
 }
 document.querySelectorAll('.studio-mode').forEach(b=>b.addEventListener('click',()=>setVisualMode(b.dataset.mode)));
 function updateDimensions(){
- const visible=modelGroups[activeModel],group=new THREE.Group();
- Object.values(visible).forEach(g=>group.add(g));
- const box3=new THREE.Box3().setFromObject(group),size=box3.getSize(new THREE.Vector3());
- Object.values(visible).forEach(g=>root.add(g));
+ const bounds=new THREE.Box3();
+ Object.values(modelGroups[activeModel]).forEach(g=>bounds.union(new THREE.Box3().setFromObject(g)));
+ const size=bounds.getSize(new THREE.Vector3());
  const fmt=v=>Math.max(0,v).toFixed(1)+' m';
  const el=document.getElementById('model-dimensions');
  if(el)el.textContent='ENVELOPE  '+fmt(size.x)+' × '+fmt(size.y)+' × '+fmt(size.z);
