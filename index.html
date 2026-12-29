@@ -770,6 +770,18 @@ body:has(.left-hoist-accent) main,body:has(.left-hoist-accent) footer{position:r
  .left-hoist-accent{transform:none!important}
 }
 </style>
+<style id="single-page-scrollbar-fix">
+/* Keep the document on one vertical scroll container: the root viewport. */
+html{
+ height:auto!important;min-height:100%!important;
+ overflow-x:clip!important;overflow-y:scroll!important;
+}
+body{
+ height:auto!important;min-height:100vh!important;max-height:none!important;
+ overflow-x:clip!important;overflow-y:visible!important;
+ overscroll-behavior-y:auto!important;
+}
+</style>
 </head>
 <body>
 
