@@ -358,6 +358,44 @@ header.top .nav-right{white-space:nowrap!important}
 @media(max-width:850px){
  header.top .nav{min-height:70px!important;height:70px!important}
 }
+
+/* Premium graphite / brushed-metal background texture */
+html{background:#101211!important}
+body{
+ position:relative!important;
+ isolation:isolate!important;
+ background-color:#101211!important;
+ background-image:
+  radial-gradient(ellipse at 12% 9%,rgba(242,138,50,.105) 0,rgba(242,138,50,0) 31%),
+  radial-gradient(ellipse at 88% 28%,rgba(164,177,170,.075) 0,rgba(164,177,170,0) 34%),
+  radial-gradient(ellipse at 48% 78%,rgba(242,138,50,.055) 0,rgba(242,138,50,0) 38%),
+  linear-gradient(125deg,#111413 0%,#191d1b 24%,#101312 52%,#1b1e1c 76%,#101211 100%)!important;
+}
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ opacity:.52;
+ background-image:
+  repeating-linear-gradient(116deg,rgba(255,255,255,.018) 0px,rgba(255,255,255,.018) 1px,transparent 1px,transparent 5px),
+  repeating-linear-gradient(26deg,rgba(0,0,0,.20) 0px,rgba(0,0,0,.20) 1px,transparent 1px,transparent 7px),
+  radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(0,0,0,.38) 100%),
+  repeating-linear-gradient(0deg,transparent 0px,transparent 79px,rgba(242,138,50,.035) 80px,transparent 81px);
+ background-size:auto,auto,auto,100% 80px;
+ mix-blend-mode:normal;
+}
+body:after{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ opacity:.12;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+ background-size:180px 180px;
+}
 </style>
 </head>
 <body>
