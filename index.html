@@ -117,6 +117,36 @@ body:has(.crane-descent) main,body:has(.crane-descent) footer{position:relative;
 .competencies-foot b{font-size:16px;margin-left:8px}
 @media(max-width:850px){.hero-visual{right:-5%;width:48%;opacity:.58}.photo-grid{grid-template-columns:1fr 1fr}.photo-card-large{grid-row:span 2}.compact-services{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.hero-visual{right:-20%;top:17%;width:78%;height:65%;opacity:.25}.hero:after{background:linear-gradient(90deg,#191c1af5,#191c1ab8)}.photo-showcase{padding:58px 0}.photo-showcase-head{display:block}.photo-showcase-head>span{display:block;margin-top:14px}.photo-grid{grid-template-columns:1fr 1fr;gap:8px}.photo-card,.photo-card img{min-height:150px}.photo-card-large{grid-row:auto;grid-column:span 2}.competencies{padding:64px 0}.compact-services{grid-template-columns:1fr;gap:8px}.compact-services .service{min-height:82px;padding:13px 42px 13px 13px;grid-template-columns:23px 36px minmax(0,1fr);gap:9px}.compact-services .service-icon{width:34px;height:34px}.compact-services .service-copy h3{font-size:13px}.compact-services .service-copy p{font-size:9px}.competencies-foot{align-items:flex-start;gap:14px;flex-direction:column}.hero-stamp{display:none}}
+
+/* Practical lead-preparation section replacing the oversized manifesto */
+.request-guide{position:relative;overflow:hidden;padding:84px 0;background:linear-gradient(112deg,#202622 0%,#1a1e1b 60%,#222720 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.request-guide:after{content:"";position:absolute;width:480px;height:480px;border:1px solid #f28a3218;border-radius:50%;right:-180px;top:-210px;box-shadow:0 0 0 55px #f28a3208,0 0 0 110px #f28a3205;pointer-events:none}
+.request-guide-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center;position:relative;z-index:1}
+.request-guide-copy h2{font:700 clamp(38px,5vw,62px)/.98 "Space Grotesk";letter-spacing:-.07em;margin:22px 0}
+.request-guide-copy h2 span{color:var(--lime)}
+.request-guide-copy>p{max-width:440px;color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 28px}
+.request-proof{display:flex;align-items:center;gap:17px;border-top:1px solid var(--line);padding:19px 0 25px;margin-bottom:8px;max-width:430px}
+.request-proof strong{font:700 43px "Space Grotesk";letter-spacing:-.07em;color:var(--lime)}
+.request-proof span{max-width:260px;color:#aab2aa;font-size:10px;line-height:1.55;text-transform:uppercase;letter-spacing:.06em}
+.request-guide-panel{background:#242a26;border:1px solid #ffffff16;padding:25px 28px;box-shadow:0 25px 70px #0003}
+.request-guide-top{display:flex;justify-content:space-between;color:var(--lime);font:700 9px "Space Grotesk";letter-spacing:.15em;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.request-point{display:grid;grid-template-columns:32px 1fr 16px;gap:13px;align-items:start;padding:17px 0;border-bottom:1px solid #ffffff10}
+.request-point>b{font:600 11px "Space Grotesk";color:var(--lime);padding-top:2px}
+.request-point strong{display:block;font:700 14px "Space Grotesk";margin-bottom:4px}
+.request-point small{display:block;color:#9da69e;font-size:10px;line-height:1.5}
+.request-point i{font-style:normal;color:#f28a32;font-size:15px}
+.request-guide-note{display:flex;align-items:flex-start;gap:9px;color:#9da69e;font-size:9px;line-height:1.55;padding-top:16px}
+.request-guide-note .live-dot{flex:0 0 6px;margin-top:3px}
+.hero-visual{position:absolute;z-index:1;right:-1%;top:1%;width:min(55%,760px);height:98%;display:flex;align-items:center;justify-content:center;pointer-events:none;isolation:isolate}
+.hero-visual:before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f28a3230 0%,#f28a3210 38%,transparent 70%);filter:blur(12px);animation:crane-aura 6s ease-in-out infinite}
+.hero-visual:after{content:"";position:absolute;inset:8% 0 5% 12%;background:repeating-linear-gradient(115deg,transparent 0 34px,#ffffff08 35px,#ffffff08 36px,transparent 37px 70px);mask-image:linear-gradient(90deg,transparent,#000 35%,transparent 100%);opacity:.55;animation:crane-scan 13s linear infinite}
+.hero-visual img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 35px #000b) drop-shadow(0 0 24px #f28a3220);opacity:1;transform-origin:56% 55%;animation:crane-float 7s ease-in-out infinite}
+@keyframes crane-float{0%,100%{transform:translate3d(0,0,0) rotate(-.6deg) scale(1)}50%{transform:translate3d(-12px,-13px,0) rotate(.5deg) scale(1.025)}}
+@keyframes crane-aura{0%,100%{transform:scale(.92);opacity:.65}50%{transform:scale(1.12);opacity:1}}
+@keyframes crane-scan{0%{transform:translateX(-12%);opacity:.15}50%{opacity:.6}100%{transform:translateX(12%);opacity:.15}}
+@media(max-width:850px){.request-guide-grid{grid-template-columns:1fr;gap:30px}.request-guide-copy>p{max-width:600px}.hero-visual{right:-8%;width:58%;opacity:.9}}
+@media(max-width:600px){.request-guide{padding:62px 0}.request-guide-grid{gap:26px}.request-guide-panel{padding:19px 17px}.request-point{padding:14px 0}.request-point strong{font-size:13px}.request-point small{font-size:9px}.hero-visual{right:-28%;top:16%;width:85%;height:72%;opacity:.38}.hero-visual img{animation:crane-float 9s ease-in-out infinite}.hero:after{background:linear-gradient(90deg,#191c1af5 0%,#191c1ad9 50%,#191c1a70 100%)}}
+@media(prefers-reduced-motion:reduce){.hero-visual img,.hero-visual:before,.hero-visual:after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -158,7 +188,7 @@ body:has(.crane-descent) main,body:has(.crane-descent) footer{position:relative;
 <p>Ремонт и техническое обслуживание грузоподъёмной техники и гидравлических подъёмных механизмов. От автокранов и автовышек до специальных подъёмных установок.</p>
 <div class="hero-actions"><a class="btn" href="#contact">Обсудить задачу <span>↗</span></a><a class="btn dark" href="#services">Наши направления <span>↓</span></a></div>
 <div class="hero-meta"><div class="meta"><strong>01 / 04</strong><span>Инженерный подход</span></div><div class="meta"><strong>24/7*</strong><span>Заявка на сервис</span></div><div class="meta"><strong>Таганрог</strong><span>Базируемся здесь</span></div></div>
-</div><div class="hero-visual"><img src="https://static.tildacdn.com/tild3462-3563-4466-b462-313164383734/___.png" alt="Автокран — техника РемКранСервис" loading="eager"></div></div><div class="hero-stamp"><div><b>РКС</b>ТЕХНИКА<br>ПОД КОНТРОЛЕМ</div></div></section>
+</div><div class="hero-visual"><img src="https://thb.tildacdn.com/tild3538-6134-4362-b830-333162316639/-/resize/1200x/5.png" alt="Автокран — техника РемКранСервис" loading="eager"></div></div><div class="hero-stamp"><div><b>РКС</b>ТЕХНИКА<br>ПОД КОНТРОЛЕМ</div></div></section>
 <div class="ticker"><div class="wrap ticker-in"><div><span>✳</span> Точность диагностики</div><div><span>✳</span> Ответственный ремонт</div><div><span>✳</span> Техническая дисциплина</div><div><span>✳</span> Надёжность в работе</div></div></div>
 <section class="photo-showcase" aria-label="Техника и работы РемКранСервис"><div class="wrap">
 <div class="photo-showcase-head"><div><div class="eyebrow">Практика и техника</div><h2>Работаем с реальным<br>оборудованием.</h2></div><span>Фотографии с официального сайта компании</span></div>
@@ -183,7 +213,18 @@ body:has(.crane-descent) main,body:has(.crane-descent) footer{position:relative;
 </div>
 <div class="competencies-foot"><span>10 направлений инженерного сервиса</span><a href="#contact">Обсудить свою задачу <b>↗</b></a></div>
 </div></section>
-<section class="manifesto" id="approach"><div class="wrap manifesto-grid"><div><div class="eyebrow">Наш принцип</div><h2>Не просто устранить симптом. Найти причину.</h2><p>Крановая техника — это точность, нагрузка и ответственность. Поэтому в основе работы — техническая оценка, понятный план действий и внимание к деталям, от которых зависит результат.</p></div><div class="manifesto-card"><strong>30+</strong><p>Лет опыта у старших специалистов по ремонту грузоподъёмной техники</p><hr><span>По информации официального сайта компании</span><p style="font-size:11px;margin:12px 0 0;color:#3f4a2d">На сайте компании также размещено предложение о бесплатной первичной диагностике. Формат выезда и объём работ уточняются при обращении.</p><a href="https://online.pubhtml5.com/bpqg/jrli/" style="display:inline-block;margin-top:16px;font-size:11px;font-weight:800;text-decoration:underline">Презентация компании ↗</a></div></div></section>
+<section class="request-guide" id="approach"><div class="wrap request-guide-grid">
+<div class="request-guide-copy"><div class="eyebrow">Быстрый старт</div><h2>Поможем оценить<br><span>вашу задачу.</span></h2><p>Чтобы специалист быстрее понял ситуацию и подсказал следующий шаг, достаточно нескольких исходных данных. Даже если вы не знаете точную причину поломки — просто опишите симптомы.</p>
+<div class="request-proof"><strong>30+</strong><span>лет опыта у старших специалистов по ремонту грузоподъёмной техники</span></div>
+<a class="btn" href="#contact">Получить консультацию <span>↗</span></a>
+</div>
+<div class="request-guide-panel"><div class="request-guide-top"><span>ЧТО ПОЛЕЗНО УКАЗАТЬ В ЗАЯВКЕ</span><span>01 — 04</span></div>
+<div class="request-point"><b>01</b><div><strong>Тип техники</strong><small>Автокран, автовышка, башенный или мостовой кран, подъёмник.</small></div><i>↗</i></div>
+<div class="request-point"><b>02</b><div><strong>Марка и модель</strong><small>Если знаете — укажите производителя и примерный год выпуска.</small></div><i>↗</i></div>
+<div class="request-point"><b>03</b><div><strong>Что произошло</strong><small>Опишите неисправность, симптомы или задачу своими словами.</small></div><i>↗</i></div>
+<div class="request-point"><b>04</b><div><strong>Где находится техника</strong><small>Город или объект — это поможет обсудить формат диагностики.</small></div><i>↗</i></div>
+<div class="request-guide-note"><span class="live-dot"></span> Первичная диагностика заявлена компанией как бесплатная. Условия и формат согласуются при обращении.</div>
+</div></div></section>
 <section class="section" id="process"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Порядок работы</div><h2>От первого сигнала<br>до ясного решения.</h2></div><p>Без лишней неопределённости. Сначала собираем информацию, затем согласуем дальнейшие действия.</p></div><div class="process">
 <div class="step"><b>01 / ЗАПРОС</b><h3>Расскажите о задаче</h3><p>Тип техники, симптомы, условия и срочность обращения.</p></div>
 <div class="step"><b>02 / ОЦЕНКА</b><h3>Уточняем детали</h3><p>Специалист изучает исходную информацию и определяет следующий шаг.</p></div>
