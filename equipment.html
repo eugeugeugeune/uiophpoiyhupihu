@@ -145,6 +145,49 @@ p,li{line-height:1.72}
 .header-phone:before{content:"☎";color:var(--lime);font-size:15px}
 @media(max-width:850px){.header-phone{font-size:13px!important}.nav-right{gap:12px}.phone{display:inline-flex!important}}
 @media(max-width:540px){.header-phone{font-size:11px!important}.header-phone:before{font-size:12px}.nav-right .btn{padding:10px 11px;font-size:9px!important}}
+
+/* Precise, level navigation alignment */
+header.top .nav{
+ display:grid!important;
+ grid-template-columns:max-content minmax(0,1fr) max-content!important;
+ align-items:center!important;
+ column-gap:clamp(16px,2vw,30px)!important;
+ min-height:82px!important;
+}
+header.top .brand,
+header.top .links,
+header.top .nav-right{align-self:center!important}
+header.top .links{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:clamp(14px,1.7vw,26px)!important;
+ min-width:0!important;
+ height:42px!important;
+ margin:0!important;
+ padding:0!important;
+ line-height:1!important;
+ white-space:nowrap!important;
+}
+header.top .links a{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ height:42px!important;
+ padding:0!important;
+ margin:0!important;
+ line-height:1!important;
+ white-space:nowrap!important;
+ transform:none!important;
+}
+header.top .nav-right{white-space:nowrap!important}
+@media(max-width:1120px){
+ header.top .nav{display:flex!important;justify-content:space-between!important;gap:16px!important}
+ header.top .links{display:none!important}
+}
+@media(max-width:850px){
+ header.top .nav{min-height:70px!important;height:70px!important}
+}
 </style></head><body>
 <header class="top"><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">РК</span><span>РЕМКРАНСЕРВИС<small>ИНЖЕНЕРИЯ НАДЁЖНОСТИ</small></span></a><nav class="links"><a href="index.html#services">Направления</a><a href="equipment.html">С чем работаем</a><a href="index.html#approach">Подход</a><a href="index.html#model">3D-модели</a><a href="index.html#contact">Контакты</a></nav><div class="nav-right"><a class="phone header-phone" href="tel:+79286091640">+7 (928) 609-16-40</a><a class="btn" href="index.html#contact">Обсудить задачу ↗</a></div></div></header>
 <main><section class="hero"><div class="wrap"><div class="eyebrow">Область компетенций · РемКранСервис</div><h1>С чем мы<br><span style="color:var(--lime)">работаем.</span></h1><p>Грузоподъёмная техника — это не только краны. Мы работаем с широким спектром машин и установок, где гидравлика, механика и подъёмные механизмы помогают поднимать людей, грузы и оборудование на высоту.</p><div class="actions"><a class="btn" href="#types">Посмотреть направления ↓</a><a class="btn ghost" href="index.html#contact">Оставить заявку ↗</a></div></div></section>
