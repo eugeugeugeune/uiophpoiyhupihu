@@ -577,6 +577,54 @@ body{
   radial-gradient(ellipse at 70% 8%,rgba(242,138,50,.105) 0,rgba(242,138,50,0) 25%),
   linear-gradient(125deg,#171b19 0%,#202522 28%,#141917 57%,#222724 80%,#141715 100%)!important;
 }
+
+
+/* Contact section: use the full card width for contact details and form */
+#contact .quote{
+ grid-template-columns:minmax(0,1fr)!important;
+ gap:34px!important;
+ align-items:stretch!important;
+}
+#contact .quote>div:first-child{width:100%;min-width:0}
+#contact .contact-row{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:24px 34px!important;
+ width:100%!important;
+ margin-top:34px!important;
+}
+#contact .contact-item{
+ min-width:0;
+ padding:17px 18px;
+ border:1px solid rgba(242,138,50,.22);
+ background:rgba(255,255,255,.025);
+ border-radius:3px;
+}
+#contact .contact-item strong{
+ display:block;
+ margin-top:8px;
+ font-size:15px!important;
+ line-height:1.55!important;
+ overflow-wrap:anywhere;
+}
+#contact .form{
+ width:100%;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:14px!important;
+ padding-top:28px;
+ border-top:1px solid rgba(242,138,50,.2);
+}
+#contact .form textarea,#contact .form button,#contact .form small{grid-column:1/-1}
+#contact .form textarea{min-height:120px}
+@media(max-width:850px){
+ #contact .contact-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+ #contact .form{grid-template-columns:1fr!important}
+ #contact .form>*{grid-column:1!important}
+}
+@media(max-width:540px){
+ #contact .contact-row{grid-template-columns:1fr!important}
+ #contact .contact-item{padding:15px}
+}
 </style>
 
 <section class="section" id="contact"><div class="wrap"><div class="quote"><div><div class="eyebrow">Связаться с нами</div><h2>Есть задача?<br>Давайте разберёмся.</h2><p>Опишите неисправность или задачу по обслуживанию. Чем больше исходных деталей — тем предметнее будет первый разговор.</p><div class="contact-row"><div class="contact-item"><span>Адрес</span><strong>г. Таганрог, ул. Строительная, 1</strong></div><div class="contact-item"><span>Телефон</span><strong><a href="tel:+79286091640">+7 (928) 609-16-40</a></strong></div><div class="contact-item"><span>Email</span><strong><a href="mailto:info@remcranes.ru">info@remcranes.ru</a></strong></div><div class="contact-item"><span>География</span><strong>Ростовская область · Мариуполь · Донецк и ДНР</strong></div><div class="contact-item"><span>Контакт по Донецку и ДНР</span><strong><a href="tel:+79885566289">+7 (988) 556-62-89</a></strong></div></div></div>
