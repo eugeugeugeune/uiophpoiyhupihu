@@ -959,6 +959,32 @@ const jib=makeGroup('jib');beam(jib,[0,9.35,0],[7.3,9.35,0],.09,yellow);beam(jib
 const counter=makeGroup('counter');beam(counter,[0,9.35,0],[-3.4,9.35,0],.09,yellow);beam(counter,[0,9.65,0],[-3.4,9.65,0],.045,steel);for(let x=0;x>-3.5;x-=.75){beam(counter,[x,9.35,0],[x,9.65,0],.035,steel);if(x> -3.1){beam(counter,[x,9.35,0],[x-.75,9.65,0],.03,dark);beam(counter,[x,9.65,0],[x-.75,9.35,0],.03,dark)}}box(counter,-2.5,9.1,0,1.25,.65,.8,orange);box(counter,-1.2,9.1,0,.5,.5,.55,dark);
 const cab=makeGroup('cab');box(cab,-.25,8.85,1.0,1.15,.85,1.1,yellow);box(cab,-.25,8.9,1.57,.82,.52,.06,glass);box(cab,.32,8.9,1.0,.06,.52,.82,glass);
 const trolley=makeGroup('trolley');box(trolley,5.2,9.72,0,.85,.25,.72,orange);beam(trolley,[5.2,9.6,0],[5.2,5.8,0],.025,steel);box(trolley,5.2,5.75,0,.22,.22,.22,dark);beam(trolley,[5.2,5.65,0],[5.2,5.05,0],.045,orange);
+// Fine construction details: splice collars, access ladder, service platforms and hoist block.
+for(const y of [2.75,4.85,6.95,9.0]){
+ for(const z of [-.78,.78])box(tower,0,y,z,1.62,.12,.08,steel);
+ for(const x of [-.78,.78])box(tower,x,y,0,.08,.12,1.62,steel);
+ for(const x of [-.78,.78])for(const z of [-.78,.78]){
+  const bolt=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.035,12),dark);bolt.rotation.x=Math.PI/2;bolt.position.set(x,y,z>0?z+.045:z-.045);tower.add(bolt);
+ }
+}
+for(const z of [-.56,.56]){
+ beam(tower,[-.48,.9,z],[-.48,8.8,z],.025,orange);
+ beam(tower,[.48,.9,z],[.48,8.8,z],.025,orange);
+ for(let y=1.15;y<8.8;y+=.42)beam(tower,[-.48,y,z],[.48,y,z],.018,steel);
+}
+box(tower,0,9.42,0,2.1,.18,2.1,dark);
+box(tower,0,9.58,0,1.65,.16,1.65,steel);
+box(jib,1.2,9.83,0,.72,.24,.68,dark);
+for(const x of [-.28,.28]){const roller=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.16,18),black);roller.rotation.x=Math.PI/2;roller.position.set(5.2,9.72,x);trolley.add(roller)}
+box(trolley,5.2,5.5,0,.42,.55,.42,steel);
+const pulley=new THREE.Mesh(new THREE.TorusGeometry(.22,.055,10,24),dark);pulley.position.set(5.2,5.18,0);trolley.add(pulley);
+const hookCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(5.2,4.98,0),new THREE.Vector3(5.2,4.65,0),new THREE.Vector3(5.38,4.48,0),new THREE.Vector3(5.62,4.56,0),new THREE.Vector3(5.64,4.72,0)]);
+const hook=new THREE.Mesh(new THREE.TubeGeometry(hookCurve,24,.065,10,false),orange);hook.castShadow=true;trolley.add(hook);
+box(cab,-.25,9.34,1.0,1.28,.12,1.2,dark);
+for(const x of [-.82,.32])beam(cab,[x,8.35,1.62],[x,8.62,1.62],.025,steel);
+for(const z of [.48,1.62])beam(cab,[-.82,8.35,z],[.32,8.35,z],.025,steel);
+const beacon=new THREE.Mesh(new THREE.SphereGeometry(.11,16,12),new THREE.MeshStandardMaterial({color:0xff4b20,emissive:0xff2500,emissiveIntensity:2.4}));
+beacon.position.set(-.25,9.48,1);cab.add(beacon);
 
 /* Additional engineering models: mobile telescopic crane and overhead bridge crane */
 const mobileRoot=new THREE.Group(),bridgeRoot=new THREE.Group();scene.add(mobileRoot,bridgeRoot);mobileRoot.visible=false;bridgeRoot.visible=false;
