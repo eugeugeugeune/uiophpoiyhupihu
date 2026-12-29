@@ -411,6 +411,41 @@ header.top .nav-right{display:flex!important;align-items:center!important;gap:cl
  header.top .links{display:none!important}
 }
 
+
+/* Request guide: make every instruction comfortably readable */
+.request-guide-top{
+ font-size:12px!important;
+ letter-spacing:.09em!important;
+ line-height:1.5!important;
+}
+.request-guide-top span:first-child{font-size:clamp(12px,1vw,14px)!important}
+.request-point{grid-template-columns:38px minmax(0,1fr) 18px!important;gap:16px!important;padding:20px 0!important}
+.request-point>b{font-size:14px!important;line-height:1.5!important}
+.request-point strong{font-size:17px!important;line-height:1.4!important;letter-spacing:0!important;margin-bottom:7px!important}
+.request-point small{
+ font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+ color:#d0d7d0!important;
+ font-size:15px!important;
+ line-height:1.75!important;
+ letter-spacing:.012em!important;
+}
+.request-point i{font-size:18px!important}
+.request-guide-note{
+ color:#c4ccc4!important;
+ font-size:13px!important;
+ line-height:1.75!important;
+ letter-spacing:.01em!important;
+ padding-top:20px!important;
+}
+@media(max-width:600px){
+ .request-guide-top{font-size:11px!important;letter-spacing:.06em!important}
+ .request-point{grid-template-columns:30px minmax(0,1fr) 14px!important;gap:11px!important;padding:17px 0!important}
+ .request-point>b{font-size:13px!important}
+ .request-point strong{font-size:16px!important}
+ .request-point small{font-size:14px!important;line-height:1.7!important}
+ .request-guide-note{font-size:13px!important;line-height:1.7!important}
+}
+
 </style>
 </head>
 <body>
