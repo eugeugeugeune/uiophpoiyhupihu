@@ -571,6 +571,24 @@ header.top .nav-right{display:flex!important;align-items:center!important;gap:cl
  .btn:hover{transform:none!important}
 }
 
+
+/* Keep the scrolling crane clearly visible and facing the visitor */
+.crane-descent{
+ z-index:3!important;
+ right:clamp(12px,2.4vw,42px)!important;
+ opacity:.78!important;
+ transform:translate3d(0,calc(var(--crane-progress)*-9vh),0) scale(calc(1 - var(--crane-progress)*.025))!important;
+ transform-origin:50% 50%!important;
+ filter:drop-shadow(0 8px 18px rgba(0,0,0,.62)) drop-shadow(0 0 16px rgba(242,138,50,.24))!important;
+}
+.crane-descent .mast-frame{transform:translateY(calc(var(--crane-progress)*-70px))!important}
+.crane-descent .crane-head{transform:translateY(calc(var(--crane-progress)*220px))!important}
+.crane-descent svg{transform:none!important}
+body:has(.crane-descent) main,body:has(.crane-descent) footer{z-index:2!important}
+@media(max-width:850px){
+ .crane-descent{right:5px!important;width:clamp(82px,20vw,112px)!important;opacity:.58!important;transform:translate3d(0,calc(var(--crane-progress)*-5vh),0) scale(1)!important}
+ .crane-descent .crane-head{transform:translateY(calc(var(--crane-progress)*150px))!important}
+}
 </style>
 </head>
 <body>
