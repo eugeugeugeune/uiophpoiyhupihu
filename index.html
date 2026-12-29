@@ -862,7 +862,7 @@ html>body~#lead-modal,#lead-modal{
 <nav class="links"><a href="equipment.html">С чем работаем</a><a href="#approach">Подход</a><a href="#process">Как работаем</a><a href="#model">Устройство крана</a><a href="#contact-details" class="nav-contacts-link">Контакты</a></nav>
 <div class="nav-right"><a class="phone header-phone" href="tel:+79286091640">+7 (928) 609-16-40</a><a class="btn" href="#contact">Оставить заявку <span>↗</span></a></div>
 </div></header>
-<div class="detail-modal" id="competency-modal" aria-hidden="true"><div class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button class="detail-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">Компетенции РемКранСервис</div><h2 id="detail-title"></h2><p id="detail-description"></p><ul id="detail-list"></ul><div class="detail-actions"><a class="btn" id="detail-apply" href="#contact">Оставить заявку ↗</a><button class="btn dark" id="detail-dismiss" type="button">Закрыть</button></div></div></div>
+<div class="detail-modal" id="competency-modal" aria-hidden="true"><div class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button class="detail-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">Компетенции РемКранСервис</div><h2 id="detail-title"></h2><p id="detail-description"></p><ul id="detail-list"></ul><div class="detail-actions"><button class="btn" id="detail-apply" type="button">Оставить заявку ↗</button><button class="btn dark" id="detail-dismiss" type="button">Закрыть</button></div></div></div>
 <div class="practice-modal" id="practice-modal" aria-hidden="true"><div class="practice-dialog" role="dialog" aria-modal="true" aria-labelledby="practice-title"><button class="practice-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">Практика и техника · РемКранСервис</div><h2 id="practice-title"></h2><p id="practice-description"></p><div class="practice-note"><span>НАПРАВЛЕНИЯ РАБОТЫ</span><strong id="practice-focus"></strong></div><div class="detail-actions"><a class="btn" id="practice-contact" href="#contact">Обсудить похожую задачу ↗</a><button class="btn dark" id="practice-dismiss" type="button">Закрыть</button></div></div></div>
 <main id="top">
 <section class="hero"><div class="wrap"><div class="hero-inner">
@@ -1147,10 +1147,20 @@ a.contact-tile:hover{border-color:#f28a32;background:#f28a3212}
  document.documentElement.appendChild(modal);
  if(form.parentElement!==slot)slot.appendChild(form);
  const closeButton=modal.querySelector('.lead-modal-close');
- function openLead(){
-  modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+ function openLead(message){
+  if(typeof message==='string' && message.trim()){
+   const field=form.querySelector('[name="message"]');
+   if(field)field.value=message.trim();
+  }
+  /* Re-assert the dialog as a direct child of <html>; page transitions animate <body>. */
+  if(modal.parentElement!==document.documentElement)document.documentElement.appendChild(modal);
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
-  setTimeout(()=>{const first=form.querySelector('input');if(first)first.focus({preventScroll:true});},80);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   const first=form.querySelector('input');
+   if(first)first.focus({preventScroll:true});
+  }));
  }
  function closeLead(){
   modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
@@ -1421,9 +1431,20 @@ const details=[
 const modal=document.getElementById('competency-modal'),title=document.getElementById('detail-title'),desc=document.getElementById('detail-description'),list=document.getElementById('detail-list');
 /* Place detail dialog outside the animated body stacking context. */
 document.documentElement.appendChild(modal);
+let activeCompetency=null;
 function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
 document.querySelectorAll('.service').forEach((card,i)=>{card.setAttribute('tabindex','0');card.setAttribute('role','button');card.setAttribute('aria-haspopup','dialog');card.addEventListener('click',()=>open(i));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}})});
-function open(i){const d=details[i];if(!d)return;title.textContent=d[0];desc.textContent=d[1];list.replaceChildren(...d[2].map(t=>{const li=document.createElement('li');li.textContent=t;return li}));modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('detail-apply').onclick=(e)=>{e.preventDefault();e.stopPropagation();const field=document.querySelector('#lead [name="message"]');if(field){field.value='Интересует услуга: '+d[0]+'. ';}close();if(window.openLeadModal)window.openLeadModal();setTimeout(()=>field&&field.focus({preventScroll:true}),120)}}
+function open(i){const d=details[i];if(!d)return;activeCompetency=d[0];title.textContent=d[0];desc.textContent=d[1];list.replaceChildren(...d[2].map(t=>{const li=document.createElement('li');li.textContent=t;return li}));modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+const applyButton=document.getElementById('detail-apply');
+applyButton.addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();
+ const topic=activeCompetency?'Интересует услуга: '+activeCompetency+'. ':'';
+ close();
+ /* Open the request dialog only after the detail dialog has been dismissed. */
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(typeof window.openLeadModal==='function')window.openLeadModal(topic);
+ }));
+});
 modal.querySelector('.detail-close').addEventListener('click',close);document.getElementById('detail-dismiss').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 })();
 </script>
@@ -1559,11 +1580,32 @@ modal.querySelector('.practice-close').addEventListener('click',close);document.
 }
 </style>
 <script id="smooth-navigation-transitions">
-(()=>{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;let navigating=false;
-document.addEventListener('click',event=>{const link=event.target.closest('a[href]');if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;if((link.target&&link.target!=='_self')||link.hasAttribute('download'))return;let dest;try{dest=new URL(link.href,location.href)}catch{return}if(dest.origin!==location.origin)return;
-const same=dest.pathname===location.pathname&&dest.search===location.search;if(same){if(dest.hash){const target=document.getElementById(decodeURIComponent(dest.hash.slice(1)));if(target){event.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.pushState(null,'',dest.hash)}}return}
-event.preventDefault();if(navigating)return;navigating=true;document.body.classList.add('page-leaving');window.setTimeout(()=>{location.href=dest.href},720)});
-window.addEventListener('pageshow',()=>{document.body.classList.remove('page-leaving');navigating=false})})();
+(()=>{
+ let navigating=false,leaveTimer=null;
+ const reset=()=>{navigating=false;if(leaveTimer!==null){clearTimeout(leaveTimer);leaveTimer=null}document.body.classList.remove('page-leaving');document.body.style.pointerEvents=''};
+ document.addEventListener('click',event=>{
+  const link=event.target instanceof Element?event.target.closest('a[href]'):null;
+  if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(link.matches('[data-open-lead],#detail-apply,.nav-contacts-link')||link.closest('#lead-modal,#competency-modal,#practice-modal,#contacts-modal'))return;
+  if((link.target&&link.target!=='_self')||link.hasAttribute('download'))return;
+  let dest;try{dest=new URL(link.href,location.href)}catch{return}
+  if(dest.origin!==location.origin)return;
+  const same=dest.pathname===location.pathname&&dest.search===location.search;
+  if(same){
+   if(dest.hash){
+    const target=document.getElementById(decodeURIComponent(dest.hash.slice(1)));
+    if(target){event.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.pushState(null,'',dest.hash)}
+   }
+   return;
+  }
+  event.preventDefault();if(navigating)return;
+  navigating=true;document.body.classList.add('page-leaving');
+  leaveTimer=setTimeout(()=>{location.assign(dest.href)},420);
+ });
+ window.addEventListener('pageshow',reset);
+ window.addEventListener('pagehide',()=>{if(leaveTimer!==null)clearTimeout(leaveTimer)});
+ window.addEventListener('popstate',()=>{reset()});
+})();
 </script>
 <style id="mobile-compatibility-final">
 /* Consolidated mobile rules: override legacy size conflicts and protect touch layouts. */
@@ -1659,6 +1701,20 @@ img,video,canvas{max-width:100%}
   header.top .brand>span{font-size:13px!important}
   header.top .brand small{font-size:9px!important}
   header.top .nav-right .btn{font-size:12px!important;max-width:112px!important;padding:8px!important}
+}
+</style>
+<style id="modal-and-navigation-stability-final">
+/* Dialogs are siblings of the animated body, with deterministic stacking and visibility. */
+html> #lead-modal{position:fixed!important;inset:0!important;z-index:2147483600!important}
+html> #lead-modal.open{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+html> #competency-modal,html> #practice-modal{z-index:2147483000!important}
+#detail-apply{font:inherit;cursor:pointer}
+#lead-modal,#competency-modal,#practice-modal,#contacts-modal{isolation:isolate}
+body.page-leaving{pointer-events:none}
+body.page-leaving::after{pointer-events:none!important}
+@media(prefers-reduced-motion:reduce){
+ body{animation:none!important}
+ body::after{transition:none!important}
 }
 </style>
 </body></html>
