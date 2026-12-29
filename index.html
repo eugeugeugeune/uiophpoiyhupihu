@@ -77,6 +77,15 @@ body:has(.crane-descent) main,body:has(.crane-descent) footer{position:relative;
 @keyframes levelPulse{50%{transform:translateY(4px);opacity:.45}}
 @media(max-width:850px){.crane-descent{right:-28px;width:135px;opacity:.23;transform:translate3d(0,calc(var(--crane-progress)*-5vh),0) scale(1.02)}.crane-descent .crane-head{transform:translateY(calc(var(--crane-progress)*150px))}.crane-level{right:12px;bottom:76px;padding:7px 9px}}
 @media(prefers-reduced-motion:reduce){.crane-descent,.crane-descent *,.crane-level:before{animation:none!important;transition:none!important;transform:none!important}}
+
+/* Make every competency tile unmistakably actionable */
+.service{cursor:pointer;user-select:none;position:relative;z-index:3;isolation:isolate}
+.service:after{content:'Подробнее ↗';display:inline-flex;margin-top:22px;padding:9px 12px;border:1px solid #f28a3270;color:#ffad67;font:700 10px 'Space Grotesk';letter-spacing:.08em;text-transform:uppercase;transition:.2s}
+.service:hover:after,.service:focus-visible:after{background:#f28a32;color:#171a1c;border-color:#f28a32}
+.detail-modal{z-index:9999}
+#crane-view{position:absolute;inset:0;min-height:380px;width:100%;height:100%;z-index:1}
+#crane-view canvas{display:block;width:100%;height:100%;outline:none;touch-action:pan-y}
+.stage-fallback{z-index:5;pointer-events:none}
 </style>
 </head>
 <body>
@@ -179,11 +188,11 @@ document.getElementById('lead').addEventListener('submit',function(e){e.preventD
 }
 </script>
 <script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const host=document.getElementById('crane-view'), fallback=document.getElementById('model-fallback');
 if(host){
 try{
+const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+const {OrbitControls}=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js');
 const scene=new THREE.Scene();scene.background=null;
 const camera=new THREE.PerspectiveCamera(35,1,.1,200);camera.position.set(13,10,16);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
@@ -286,5 +295,10 @@ document.querySelectorAll('.service').forEach((card,i)=>{card.setAttribute('tabi
 function open(i){const d=details[i];if(!d)return;title.textContent=d[0];desc.textContent=d[1];list.replaceChildren(...d[2].map(t=>{const li=document.createElement('li');li.textContent=t;return li}));modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('detail-apply').onclick=(e)=>{e.preventDefault();const field=document.querySelector('#lead [name="message"]');if(field){field.value='Интересует услуга: '+d[0]+'. ';}close();document.getElementById('contact').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>field&&field.focus({preventScroll:true}),450)}}
 modal.querySelector('.detail-close').addEventListener('click',close);document.getElementById('detail-dismiss').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 })();
+</script>
+
+<script>
+/* If a remote 3D library cannot be reached, show a useful error instead of an endless loader. */
+(()=>{const f=document.getElementById('model-fallback');if(!f)return;setTimeout(()=>{if(f.textContent.includes('Загрузка 3D-модели')){f.style.display='block';f.textContent='Не удалось подключить 3D-библиотеку. Проверьте интернет-соединение и обновите страницу.'}},12000)})();
 </script>
 </body></html>
