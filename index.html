@@ -1513,3 +1513,50 @@ button,a.btn{touch-action:manipulation}
 </style>
 
 </body></html>
+
+<style id="3d-model-selector-large-clear">
+/* Final override: large, sharply separated model names */
+.crane-stage .model-selector{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:10px!important;
+}
+.crane-stage .model-choice{
+  min-width:0!important;
+  min-height:62px!important;
+  padding:13px 12px!important;
+  white-space:normal!important;
+  text-align:center!important;
+  font-family:'Onest',Arial,sans-serif!important;
+  font-size:17px!important;
+  font-weight:800!important;
+  line-height:1.4!important;
+  letter-spacing:.055em!important;
+  word-spacing:.08em!important;
+  color:#fff!important;
+  background:#080e12!important;
+  border:2px solid #849196!important;
+  border-radius:6px!important;
+  text-shadow:0 2px 3px #000!important;
+  -webkit-text-stroke:.25px currentColor!important;
+  -webkit-font-smoothing:antialiased!important;
+  text-rendering:geometricPrecision!important;
+}
+.crane-stage .model-choice.active,
+.crane-stage .model-choice:hover{
+  color:#17191a!important;
+  background:#ff9b45!important;
+  border-color:#ffe0bf!important;
+  text-shadow:none!important;
+  -webkit-text-stroke:0!important;
+  box-shadow:0 0 0 2px #ff9b4555,0 7px 22px #0009!important;
+}
+@media(max-width:850px){
+ .crane-stage .model-selector{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .crane-stage .model-choice{min-height:58px!important;font-size:16px!important;padding:12px 10px!important;letter-spacing:.045em!important}
+}
+@media(max-width:540px){
+ .crane-stage .model-selector{gap:8px!important}
+ .crane-stage .model-choice{min-height:56px!important;font-size:15px!important;padding:11px 8px!important;letter-spacing:.035em!important;line-height:1.35!important}
+}
+</style>
