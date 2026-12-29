@@ -1123,7 +1123,7 @@ a.contact-tile:hover{border-color:#f28a32;background:#f28a3212}
 @media(max-width:380px){.model-hud{display:none}.view-preset{min-width:35px}.model-choice{font-size:7px!important;padding:7px!important}}
 </style>
 <script>
-(()=>{const modal=document.getElementById('contacts-modal');if(!modal)return;const closeButton=modal.querySelector('.contacts-close');function open(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(location.hash==='#contact-details')history.replaceState(null,'',location.pathname+location.search)}document.querySelectorAll('.nav-contacts-link').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();open();if(location.hash!=='#contact-details')history.replaceState(null,'','#contact-details')}));if(location.hash==='#contact-details')open();closeButton.addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()})})();
+(()=>{const modal=document.getElementById('contacts-modal');if(!modal)return;/* Keep the dialog fixed to the viewport, not the animated page body. */document.documentElement.appendChild(modal);const closeButton=modal.querySelector('.contacts-close');function open(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(location.hash==='#contact-details')history.replaceState(null,'',location.pathname+location.search)}document.querySelectorAll('.nav-contacts-link').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();open();if(location.hash!=='#contact-details')history.replaceState(null,'','#contact-details')}));if(location.hash==='#contact-details')open();closeButton.addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()})})();
 </script>
 
 <div class="lead-modal" id="lead-modal" aria-hidden="true">
@@ -1716,6 +1716,12 @@ body.page-leaving::after{pointer-events:none!important}
  body{animation:none!important}
  body::after{transition:none!important}
 }
+</style>
+<style id="contacts-dialog-viewport-alignment">
+/* Contacts dialog is centered in the visible screen on desktop and mobile. */
+html>#contacts-modal{position:fixed!important;inset:0!important;z-index:2147483500!important;display:none;align-items:center!important;justify-content:center!important;padding:clamp(12px,3vw,28px)!important;box-sizing:border-box!important}
+html>#contacts-modal.open{display:flex!important}
+html>#contacts-modal .contacts-dialog{position:relative!important;margin:auto!important;width:min(760px,100%)!important;max-height:calc(100dvh - 2*clamp(12px,3vw,28px))!important;overflow-y:auto!important;overscroll-behavior:contain!important}
 </style>
 </body></html>
 <style id="hide-dimension-overlay">
