@@ -794,6 +794,19 @@ body{
 #competency-modal .detail-close,#competency-modal #detail-dismiss,
 #practice-modal .practice-close,#practice-modal #practice-dismiss{pointer-events:auto!important;cursor:pointer!important}
 </style>
+<style id="lead-modal-above-detail-dialogs">
+/* The request form must always sit above competency/practice detail dialogs. */
+html>body~#lead-modal,#lead-modal{
+ position:fixed!important;inset:0!important;
+ z-index:2147483600!important;
+}
+#lead-modal.open{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ pointer-events:auto!important;
+}
+#lead-modal .lead-dialog{position:relative!important;z-index:1!important;pointer-events:auto!important}
+#lead-modal .lead-modal-close{z-index:2!important;pointer-events:auto!important}
+</style>
 </head>
 <body>
 
