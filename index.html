@@ -1240,5 +1240,34 @@ modal.querySelector('.practice-close').addEventListener('click',close);document.
 .crane-stage .model-choice{min-width:0!important;white-space:nowrap!important;text-align:center!important;padding:10px 8px!important;font-size:9px!important}
 @media(max-width:850px){.crane-stage .model-selector{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:calc(100% - 24px)!important;top:96px!important;left:12px!important}.crane-stage .model-choice{font-size:9px!important}}
 @media(max-width:540px){.crane-stage .model-selector{top:83px!important;left:10px!important;right:10px!important;max-width:none!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}.crane-stage .model-choice{padding:8px 6px!important;font-size:8px!important}}
+
+/* 3D studio typography: readable part descriptions and inspection notes */
+.crane-layout .part-intro>span{font-size:12px!important;line-height:1.5!important;letter-spacing:.11em!important;color:#b9c4bb!important}
+.crane-layout .part-intro h3{font-size:clamp(28px,2.1vw,34px)!important;line-height:1.2!important;margin:13px 0 11px!important}
+.crane-layout .part-intro p{font-size:17px!important;line-height:1.75!important;color:#d0d8d1!important}
+.crane-layout .repair-scope{font-size:16px!important;line-height:1.8!important;color:#f0d7c2!important}
+.crane-layout .part-note{font-size:14px!important;line-height:1.8!important;color:#b8c2b9!important}
+.crane-layout .part-button{font-size:15px!important;line-height:1.5!important;min-height:54px!important}
+.crane-layout .part-button b{font-size:12px!important}
+.crane-stage .part-tooltip{width:min(360px,calc(100% - 24px))!important;padding:21px!important}
+.crane-stage .part-tooltip .tooltip-kicker{font-size:11px!important;line-height:1.5!important;letter-spacing:.12em!important}
+.crane-stage .part-tooltip strong{font-size:23px!important;line-height:1.25!important;margin:11px 26px 10px 0!important}
+.crane-stage .part-tooltip p{font-size:15px!important;line-height:1.7!important;color:#e0e5e1!important}
+.crane-stage .part-tooltip small{font-size:12px!important;line-height:1.55!important}
+@media(max-width:850px){
+ .crane-layout .part-intro p{font-size:16px!important}
+ .crane-layout .repair-scope{font-size:15px!important}
+ .crane-layout .part-button{font-size:15px!important}
+}
+@media(max-width:540px){
+ .crane-layout .part-intro h3{font-size:27px!important}
+ .crane-layout .part-intro p{font-size:15px!important;line-height:1.7!important}
+ .crane-layout .repair-scope{font-size:15px!important;line-height:1.7!important}
+ .crane-layout .part-note{font-size:13px!important}
+ .crane-stage .part-tooltip{padding:18px!important;max-height:48vh!important}
+ .crane-stage .part-tooltip strong{font-size:21px!important}
+ .crane-stage .part-tooltip p{font-size:14px!important;line-height:1.65!important}
+ .crane-stage .part-tooltip small{font-size:11px!important}
+}
 </style>
 </body></html>
