@@ -1723,6 +1723,47 @@ html>#contacts-modal{position:fixed!important;inset:0!important;z-index:21474835
 html>#contacts-modal.open{display:flex!important}
 html>#contacts-modal .contacts-dialog{position:relative!important;margin:auto!important;width:min(760px,100%)!important;max-height:calc(100dvh - 2*clamp(12px,3vw,28px))!important;overflow-y:auto!important;overscroll-behavior:contain!important}
 </style>
+
+<style id="contacts-viewport-and-mobile-safety">
+/* Keep dialogs centered in the actual visible viewport, independent of page layout. */
+html> #contacts-modal,html> #lead-modal,html> #competency-modal,html> #practice-modal{
+ position:fixed!important;inset:0!important;box-sizing:border-box!important;
+}
+html> #contacts-modal{z-index:2147483500!important;align-items:center!important;justify-content:center!important;padding:clamp(10px,3vw,28px)!important}
+html> #contacts-modal.open{display:flex!important}
+html> #contacts-modal .contacts-dialog{
+ width:min(760px,100%)!important;max-height:calc(100dvh - 2*clamp(10px,3vw,28px))!important;
+ margin:auto!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+}
+html> #lead-modal{z-index:2147483600!important;align-items:center!important;justify-content:center!important;padding:clamp(10px,3vw,24px)!important}
+html> #lead-modal.open{display:flex!important}
+html> #lead-modal .lead-dialog{width:min(620px,100%)!important;max-height:calc(100dvh - 2*clamp(10px,3vw,24px))!important;margin:auto!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+@media(max-width:850px){
+ html> #contacts-modal,html> #lead-modal{padding:10px!important}
+ html> #contacts-modal .contacts-dialog,html> #lead-modal .lead-dialog{width:100%!important;max-width:100%!important;max-height:calc(100dvh - 20px)!important}
+ .contacts-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .contacts-dialog,.lead-dialog{overscroll-behavior:contain!important}
+}
+@media(max-width:560px){
+ header.top .nav{min-height:64px!important;height:auto!important;gap:8px!important}
+ header.top .brand{min-width:0!important;flex:1 1 auto!important}
+ header.top .nav-right{flex:0 0 auto!important;min-width:0!important}
+ header.top .nav-right .btn{min-height:44px!important;max-width:132px!important;white-space:normal!important;line-height:1.2!important}
+ .wrap{width:calc(100% - 28px)!important}
+ .contacts-grid{grid-template-columns:minmax(0,1fr)!important}
+ .contact-tile{min-width:0!important;overflow-wrap:anywhere!important}
+ html> #contacts-modal .contacts-dialog,html> #lead-modal .lead-dialog{padding:24px 16px 20px!important}
+ html> #contacts-modal .contacts-dialog h2,html> #lead-modal .lead-dialog h2{font-size:clamp(28px,8vw,36px)!important}
+ html> #lead-modal .form{grid-template-columns:minmax(0,1fr)!important}
+ html> #lead-modal .form>*{grid-column:1!important;min-width:0!important}
+ html> #lead-modal .form input,html> #lead-modal .form select,html> #lead-modal .form textarea{min-height:48px!important;font-size:16px!important}
+ html> #lead-modal .form .btn{min-height:50px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .page-leaving,*{scroll-behavior:auto!important}
+}
+</style>
+
 </body></html>
 <style id="hide-dimension-overlay">
 /* Hide the engineering dimensions readout from the 3D viewport, including fullscreen. */
