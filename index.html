@@ -733,11 +733,48 @@ body:has(.crane-descent) main,body:has(.crane-descent) footer{position:relative!
  .crane-descent{transform:none!important}
 }
 </style>
+<style id="full-length-dynamic-left-hoist">
+/* Left-side counterweight: a continuous full-height animated hoist assembly. */
+.left-hoist-accent{
+ position:absolute!important;left:clamp(7px,1.35vw,22px)!important;top:0!important;bottom:0!important;
+ width:clamp(76px,9vw,132px)!important;height:auto!important;z-index:1!important;
+ opacity:.24!important;pointer-events:none!important;overflow:hidden!important;
+ transform:translate3d(0,calc(var(--crane-progress)*-42px),0)!important;
+ filter:drop-shadow(0 0 16px #f28a3225)!important;will-change:transform;
+}
+.left-hoist-accent:before{
+ left:50%!important;top:0!important;bottom:0!important;width:2px!important;
+ background:linear-gradient(180deg,transparent 0%,#aab8ad55 8%,#f28a3270 34%,#aab8ad55 58%,#f28a3260 82%,transparent 100%)!important;
+ animation:leftHoistRail 8s ease-in-out infinite alternate;
+}
+.left-hoist-accent:after{
+ inset:0 5px!important;border-left:1px solid #aab8ad30!important;border-right:1px solid #f28a3228!important;
+ background:repeating-linear-gradient(180deg,transparent 0 7%,#f28a3208 7.1% 7.3%,transparent 7.4% 14%)!important;
+}
+.left-hoist-accent svg{width:100%!important;height:100%!important;display:block!important;overflow:visible!important}
+.left-hoist-accent .hoist-steel{stroke-width:1.55!important}
+.left-hoist-accent .hoist-orange{stroke-width:2.4!important;stroke-dasharray:15 9;animation:leftHoistFlow 5s linear infinite}
+.left-hoist-accent .hoist-dim{stroke-dasharray:3 10!important;animation:leftHoistFlow 12s linear infinite}
+.left-hoist-accent .hoist-dot{animation:leftHoistPulse 2.2s ease-in-out infinite alternate}
+@keyframes leftHoistRail{from{opacity:.35}to{opacity:1}}
+@keyframes leftHoistFlow{to{stroke-dashoffset:-96}}
+@keyframes leftHoistPulse{from{opacity:.35;filter:drop-shadow(0 0 2px #f28a32)}to{opacity:1;filter:drop-shadow(0 0 11px #f28a32)}}
+body:has(.left-hoist-accent) main,body:has(.left-hoist-accent) footer{position:relative!important;z-index:2!important}
+@media(max-width:850px){
+ .left-hoist-accent{left:0!important;width:38px!important;opacity:.13!important;transform:none!important}
+ .left-hoist-accent:after{inset:0 2px!important}
+}
+@media(max-width:390px){.left-hoist-accent{width:28px!important;opacity:.1!important}}
+@media(prefers-reduced-motion:reduce){
+ .left-hoist-accent,.left-hoist-accent *{animation:none!important;transition:none!important}
+ .left-hoist-accent{transform:none!important}
+}
+</style>
 </head>
 <body>
 
 <div class="left-hoist-accent" aria-hidden="true">
- <svg viewBox="0 0 100 760" preserveAspectRatio="xMidYMid meet">
+ <svg viewBox="0 0 100 760" preserveAspectRatio="none">
   <path class="hoist-dim" d="M50 0V760 M14 80H86 M14 680H86"/>
   <path class="hoist-steel" d="M32 0V118 M68 0V118 M32 20H68 M32 102H68"/>
   <path class="hoist-orange" d="M32 20L68 42 32 64 68 86 32 108"/>
