@@ -505,4 +505,30 @@ img,svg,video{max-width:100%}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 
+
+<style id="site-readable-type-final-equipment">
+/* Site-wide readability standard shared with the homepage. */
+body{font-family:'Onest',Arial,sans-serif!important}
+body :where(p,li,dd,dt,label,figcaption,.links,.phone,.contact-item,.contact-tile,.foot,.eyebrow,.head p,.item p,.item .tag,.item .num,.legend,.note,.cta p,.footer,.tag){font-size:max(15px,1em)!important;line-height:1.6!important}
+body :where(small,.brand small){font-size:14px!important;line-height:1.45!important;letter-spacing:.025em!important}
+body :where(.links a,.phone,.nav-right .btn,.actions .btn,.cta .btn,.contact-tile strong){font-size:15px!important}
+body :where(.brand small){font-size:12px!important;letter-spacing:.08em!important}
+body :where(.eyebrow,.item .num){font-size:14px!important;letter-spacing:.06em!important}
+body :where(.item h3){line-height:1.35!important}
+body :where(.legend span,.item .tag){font-size:14px!important}
+body :where(footer .foot){font-size:14px!important;line-height:1.6!important}
+@media(max-width:850px){
+ body :where(.hero p,.head p,.item p,.note,.cta p){font-size:16px!important;line-height:1.7!important}
+ body :where(.brand span){font-size:15px!important}
+ body :where(.brand small){font-size:12px!important}
+}
+@media(max-width:540px){
+ body :where(.brand span){font-size:14px!important}
+ body :where(.brand small){font-size:11px!important}
+ body :where(.nav-right .btn){font-size:14px!important;padding:10px 12px!important}
+ body :where(.head p,.item p,.note,.cta p){font-size:15px!important;line-height:1.7!important}
+ body :where(.eyebrow,.item .num,.legend span,.item .tag){font-size:13px!important}
+}
+</style>
+
 </body></html>
