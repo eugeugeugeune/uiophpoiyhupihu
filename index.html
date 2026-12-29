@@ -1547,6 +1547,40 @@ button,a.btn{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 
+
+<style id="header-type-spacing-correction">
+/* Keep the header typography compact and vertically separated. */
+header.top .nav{display:flex!important;align-items:center!important;gap:clamp(10px,1.2vw,18px)!important}
+header.top .brand{display:flex!important;align-items:center!important;flex:0 1 auto!important;gap:10px!important;min-width:0!important;line-height:1!important}
+header.top .brand>span{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:4px!important;font-size:14px!important;font-weight:800!important;line-height:1.15!important;letter-spacing:0!important;white-space:nowrap!important}
+header.top .brand small{display:block!important;margin:0!important;font-size:9px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:.11em!important;white-space:nowrap!important}
+header.top .links{flex:1 1 auto!important;min-width:0!important;justify-content:center!important;gap:clamp(9px,1vw,16px)!important;font-size:13px!important}
+header.top .links a{white-space:nowrap!important}
+header.top .nav-right{flex:0 0 auto!important;align-items:center!important;gap:12px!important}
+header.top .header-phone{font-size:13px!important;line-height:1.2!important;white-space:nowrap!important}
+header.top .nav-right .btn{font-size:13px!important;line-height:1.2!important;min-height:44px!important;padding:11px 14px!important;white-space:nowrap!important}
+@media(max-width:1100px){
+ header.top .links{display:none!important}
+ header.top .header-phone{display:none!important}
+ header.top .nav{justify-content:space-between!important}
+}
+@media(max-width:540px){
+ header.top .nav{gap:8px!important;min-height:62px!important;padding:8px 0!important}
+ header.top .brand{gap:7px!important;flex:1 1 auto!important}
+ header.top .brand-logo{width:32px!important;height:32px!important;flex:0 0 32px!important}
+ header.top .brand>span{font-size:12px!important;line-height:1.15!important;gap:3px!important}
+ header.top .brand small{font-size:8px!important;line-height:1.25!important;letter-spacing:.07em!important}
+ header.top .nav-right{margin-left:auto!important}
+ header.top .nav-right .btn{font-size:12px!important;line-height:1.2!important;min-height:40px!important;padding:8px 10px!important;max-width:118px!important;white-space:normal!important;text-align:center!important}
+}
+@media(max-width:370px){
+ header.top .brand>span{font-size:11px!important}
+ header.top .brand small{font-size:7px!important;letter-spacing:.04em!important}
+ header.top .brand-logo{width:29px!important;height:29px!important;flex-basis:29px!important}
+ header.top .nav-right .btn{font-size:11px!important;padding:8px!important;max-width:106px!important}
+}
+</style>
+
 </body></html>
 
 <style id="3d-model-selector-large-clear">
