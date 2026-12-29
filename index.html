@@ -315,6 +315,49 @@ p,li{line-height:1.72}
 .header-phone:before{content:"☎";color:var(--lime);font-size:15px}
 @media(max-width:850px){.header-phone{font-size:13px!important}.nav-right{gap:12px}.phone{display:inline-flex!important}}
 @media(max-width:540px){.header-phone{font-size:11px!important}.header-phone:before{font-size:12px}.nav-right .btn{padding:10px 11px;font-size:9px!important}}
+
+/* Precise, level navigation alignment */
+header.top .nav{
+ display:grid!important;
+ grid-template-columns:max-content minmax(0,1fr) max-content!important;
+ align-items:center!important;
+ column-gap:clamp(16px,2vw,30px)!important;
+ min-height:82px!important;
+}
+header.top .brand,
+header.top .links,
+header.top .nav-right{align-self:center!important}
+header.top .links{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:clamp(14px,1.7vw,26px)!important;
+ min-width:0!important;
+ height:42px!important;
+ margin:0!important;
+ padding:0!important;
+ line-height:1!important;
+ white-space:nowrap!important;
+}
+header.top .links a{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ height:42px!important;
+ padding:0!important;
+ margin:0!important;
+ line-height:1!important;
+ white-space:nowrap!important;
+ transform:none!important;
+}
+header.top .nav-right{white-space:nowrap!important}
+@media(max-width:1120px){
+ header.top .nav{display:flex!important;justify-content:space-between!important;gap:16px!important}
+ header.top .links{display:none!important}
+}
+@media(max-width:850px){
+ header.top .nav{min-height:70px!important;height:70px!important}
+}
 </style>
 </head>
 <body>
