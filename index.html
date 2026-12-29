@@ -541,6 +541,42 @@ body:after{opacity:.19!important}
 .hero:after{filter:saturate(1.12) contrast(1.04)}
 .ticker{border-color:rgba(242,138,50,.22)!important}
 
+
+
+/* Readability pass: open letter spacing, calmer typography, warmer graphite light */
+body{
+ font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+ font-size:17px!important;
+ line-height:1.78!important;
+ letter-spacing:.012em!important;
+ -webkit-font-smoothing:antialiased;
+ text-rendering:optimizeLegibility;
+}
+p,li,.service p,.item p,.quote p,.detail-card p,.part-intro p,.part-note{
+ letter-spacing:.012em!important;
+ line-height:1.8!important;
+}
+h1,h2,h3,h4,.brand,.hero-title,.section-title{
+ letter-spacing:-.022em!important;
+}
+h1,h2,h3{line-height:1.16!important}
+button,a,.btn,.links,.header-phone,.eyebrow,.tag,.num,.service-num{
+ letter-spacing:.015em!important;
+}
+.service h3,.item h3,.detail-card h3,.part-intro h3{
+ letter-spacing:-.015em!important;
+ line-height:1.25!important;
+}
+@media(max-width:850px){body{font-size:16px!important;line-height:1.76!important}}
+/* Add a few richer amber reflections without washing out the graphite */
+body{
+ background-image:
+  radial-gradient(ellipse at 9% 18%,rgba(255,132,39,.23) 0,rgba(255,132,39,0) 30%),
+  radial-gradient(ellipse at 91% 43%,rgba(242,138,50,.19) 0,rgba(242,138,50,0) 32%),
+  radial-gradient(ellipse at 38% 91%,rgba(255,157,65,.15) 0,rgba(255,157,65,0) 35%),
+  radial-gradient(ellipse at 70% 8%,rgba(242,138,50,.105) 0,rgba(242,138,50,0) 25%),
+  linear-gradient(125deg,#171b19 0%,#202522 28%,#141917 57%,#222724 80%,#141715 100%)!important;
+}
 </style>
 
 <section class="section" id="contact"><div class="wrap"><div class="quote"><div><div class="eyebrow">Связаться с нами</div><h2>Есть задача?<br>Давайте разберёмся.</h2><p>Опишите неисправность или задачу по обслуживанию. Чем больше исходных деталей — тем предметнее будет первый разговор.</p><div class="contact-row"><div class="contact-item"><span>Адрес</span><strong>г. Таганрог, ул. Строительная, 1</strong></div><div class="contact-item"><span>Телефон</span><strong><a href="tel:+79286091640">+7 (928) 609-16-40</a></strong></div><div class="contact-item"><span>Email</span><strong><a href="mailto:info@remcranes.ru">info@remcranes.ru</a></strong></div><div class="contact-item"><span>География</span><strong>Ростовская область · Мариуполь · Донецк и ДНР</strong></div><div class="contact-item"><span>Контакт по Донецку и ДНР</span><strong><a href="tel:+79885566289">+7 (988) 556-62-89</a></strong></div></div></div>
