@@ -268,6 +268,42 @@ body:after{opacity:.19!important}
 .hero:after{filter:saturate(1.12) contrast(1.04)}
 .ticker{border-color:rgba(242,138,50,.22)!important}
 
+
+
+/* Readability pass: open letter spacing, calmer typography, warmer graphite light */
+body{
+ font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+ font-size:17px!important;
+ line-height:1.78!important;
+ letter-spacing:.012em!important;
+ -webkit-font-smoothing:antialiased;
+ text-rendering:optimizeLegibility;
+}
+p,li,.service p,.item p,.quote p,.detail-card p,.part-intro p,.part-note{
+ letter-spacing:.012em!important;
+ line-height:1.8!important;
+}
+h1,h2,h3,h4,.brand,.hero-title,.section-title{
+ letter-spacing:-.022em!important;
+}
+h1,h2,h3{line-height:1.16!important}
+button,a,.btn,.links,.header-phone,.eyebrow,.tag,.num,.service-num{
+ letter-spacing:.015em!important;
+}
+.service h3,.item h3,.detail-card h3,.part-intro h3{
+ letter-spacing:-.015em!important;
+ line-height:1.25!important;
+}
+@media(max-width:850px){body{font-size:16px!important;line-height:1.76!important}}
+/* Add a few richer amber reflections without washing out the graphite */
+body{
+ background-image:
+  radial-gradient(ellipse at 9% 18%,rgba(255,132,39,.23) 0,rgba(255,132,39,0) 30%),
+  radial-gradient(ellipse at 91% 43%,rgba(242,138,50,.19) 0,rgba(242,138,50,0) 32%),
+  radial-gradient(ellipse at 38% 91%,rgba(255,157,65,.15) 0,rgba(255,157,65,0) 35%),
+  radial-gradient(ellipse at 70% 8%,rgba(242,138,50,.105) 0,rgba(242,138,50,0) 25%),
+  linear-gradient(125deg,#171b19 0%,#202522 28%,#141917 57%,#222724 80%,#141715 100%)!important;
+}
 </style></head><body>
 <header class="top"><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">РК</span><span>РЕМКРАНСЕРВИС<small>ИНЖЕНЕРИЯ НАДЁЖНОСТИ</small></span></a><nav class="links"><a href="index.html#services">Направления</a><a href="equipment.html">С чем работаем</a><a href="index.html#approach">Подход</a><a href="index.html#model">3D-модели</a><a href="index.html#contact">Контакты</a></nav><div class="nav-right"><a class="phone header-phone" href="tel:+79286091640">+7 (928) 609-16-40</a><a class="btn" href="index.html#contact">Обсудить задачу ↗</a></div></div></header>
 <main><section class="hero"><div class="wrap"><div class="eyebrow">Область компетенций · РемКранСервис</div><h1>С чем мы<br><span style="color:var(--lime)">работаем.</span></h1><p>Грузоподъёмная техника — это не только краны. Мы работаем с широким спектром машин и установок, где гидравлика, механика и подъёмные механизмы помогают поднимать людей, грузы и оборудование на высоту.</p><div class="actions"><a class="btn" href="#types">Посмотреть направления ↓</a><a class="btn ghost" href="index.html#contact">Оставить заявку ↗</a></div></div></section>
