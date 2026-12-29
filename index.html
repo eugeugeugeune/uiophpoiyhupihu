@@ -992,11 +992,30 @@ document.getElementById('lead').addEventListener('submit',function(e){e.preventD
 const host=document.getElementById('crane-view'), fallback=document.getElementById('model-fallback');
 if(host){
 try{
-const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-const {OrbitControls}=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js');
+async function loadThreeEngine(){
+ const providers=[
+  {name:'jsDelivr',three:'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js',controls:'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js'},
+  {name:'esm.sh',three:'https://esm.sh/three@0.160.0',controls:'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js'},
+  {name:'unpkg',three:'https://unpkg.com/three@0.160.0/build/three.module.js',controls:'https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js'}
+ ];
+ let lastError;
+ for(const provider of providers){
+  try{
+   const THREE=await import(provider.three);
+   const controlsModule=await import(provider.controls);
+   if(!THREE.WebGLRenderer||!controlsModule.OrbitControls)throw new Error('Библиотека загружена не полностью');
+   console.info('3D engine loaded from '+provider.name);
+   return {THREE,OrbitControls:controlsModule.OrbitControls};
+  }catch(error){lastError=error;console.warn('3D CDN unavailable: '+provider.name,error)}
+ }
+ throw lastError||new Error('Все источники 3D-библиотеки недоступны');
+}
+const {THREE,OrbitControls}=await loadThreeEngine();
 const scene=new THREE.Scene();scene.background=null;
 const camera=new THREE.PerspectiveCamera(35,1,.1,200);camera.position.set(13,10,16);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.domElement.style.cssText='display:block;width:100%;height:100%;outline:none;touch-action:pan-y';renderer.domElement.setAttribute('aria-label','Интерактивная 3D-модель грузоподъёмной техники');host.appendChild(renderer.domElement);
+renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback.style.display='block';fallback.textContent='Графический контекст временно потерян. Попробуйте обновить страницу.';},{passive:false});
+renderer.domElement.addEventListener('webglcontextrestored',()=>{fallback.style.display='none';resize();});
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.target.set(0,4.2,0);controls.minDistance=7;controls.maxDistance=32;controls.maxPolarAngle=Math.PI*.49;
 scene.add(new THREE.HemisphereLight(0xe9edf2,0x34383c,1.65));const sun=new THREE.DirectionalLight(0xffffff,3.2);sun.position.set(7,14,9);sun.castShadow=true;scene.add(sun);const rim=new THREE.DirectionalLight(0xffffff,0.75);rim.position.set(-9,6,-8);scene.add(rim);
 const mat=(color,metal=0.25,rough=.55)=>new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough});
@@ -1170,7 +1189,7 @@ document.getElementById('zoom-out').addEventListener('click',()=>{const v=camera
 document.getElementById('auto-rotate').addEventListener('click',e=>{controls.autoRotate=!controls.autoRotate;controls.autoRotateSpeed=1.15;e.currentTarget.classList.toggle('active',controls.autoRotate)});
 document.getElementById('fullscreen-model').addEventListener('click',async()=>{const stage=document.querySelector('.crane-stage');try{if(!document.fullscreenElement)await stage.requestFullscreen();else await document.exitFullscreen()}catch(err){console.warn('Fullscreen unavailable',err)}});
 function updateHud(){updateDimensions();const labels={tower:'БАШЕННЫЙ КРАН',mobile:'АВТОМОБИЛЬНЫЙ КРАН',bridge:'МОСТОВОЙ КРАН',boom:'СТРЕЛА БАШЕННОГО КРАНА'};document.getElementById('hud-model').textContent=labels[activeModel]||activeModel.toUpperCase();const item=modelData[activeModel].parts.find(p=>p[0]===selected);document.getElementById('hud-part').textContent=item?item[1].toUpperCase():'—';}
-function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}new ResizeObserver(resize).observe(host);resize();fallback.style.display='none';function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;rigOuter.rotation.z=t*.075;rigInner.rotation.z=-t*.11;rigTicks.rotation.y=t*.018;beacon.material.emissiveIntensity=1.6+Math.sin(t*4.2)*.75;if(cameraFlight){const q=Math.min(1,(performance.now()-cameraFlight.start)/cameraFlight.duration),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;camera.position.lerpVectors(cameraFlight.from,cameraFlight.to,e);controls.target.lerpVectors(cameraFlight.targetFrom,cameraFlight.targetTo,e);if(q>=1)cameraFlight=null;}controls.update();if(selected&&modelGroups[activeModel][selected]){const pulse=1.45+Math.sin(performance.now()*.0032)*.42;modelGroups[activeModel][selected].traverse(o=>{if(o.isMesh){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(m.emissive&&m.emissive.r>0)m.emissiveIntensity=pulse})}})}renderer.render(scene,camera)}animate();setModel('tower');viewPreset('iso');
+function resize(){const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(w,h,false);renderer.domElement.style.width='100%';renderer.domElement.style.height='100%'}if('ResizeObserver'in window)new ResizeObserver(resize).observe(host);else window.addEventListener('resize',resize,{passive:true});window.addEventListener('orientationchange',()=>setTimeout(resize,180),{passive:true});resize();fallback.style.display='none';function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;rigOuter.rotation.z=t*.075;rigInner.rotation.z=-t*.11;rigTicks.rotation.y=t*.018;beacon.material.emissiveIntensity=1.6+Math.sin(t*4.2)*.75;if(cameraFlight){const q=Math.min(1,(performance.now()-cameraFlight.start)/cameraFlight.duration),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;camera.position.lerpVectors(cameraFlight.from,cameraFlight.to,e);controls.target.lerpVectors(cameraFlight.targetFrom,cameraFlight.targetTo,e);if(q>=1)cameraFlight=null;}controls.update();if(selected&&modelGroups[activeModel][selected]){const pulse=1.45+Math.sin(performance.now()*.0032)*.42;modelGroups[activeModel][selected].traverse(o=>{if(o.isMesh){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(m.emissive&&m.emissive.r>0)m.emissiveIntensity=pulse})}})}renderer.render(scene,camera)}animate();setModel('tower');viewPreset('iso');
 }catch(err){fallback.style.display='block';fallback.textContent='3D-модель временно недоступна: '+(err&&err.message?err.message:'ошибка загрузки библиотеки')+'. Обновите страницу или проверьте подключение.';console.error('Crane 3D initialization failed:',err)}
 }
 </script>
@@ -1202,7 +1221,7 @@ modal.querySelector('.detail-close').addEventListener('click',close);document.ge
 
 <script>
 /* If a remote 3D library cannot be reached, show a useful error instead of an endless loader. */
-(()=>{const f=document.getElementById('model-fallback');if(!f)return;setTimeout(()=>{if(f.textContent.includes('Загрузка 3D-модели')){f.style.display='block';f.textContent='Не удалось подключить 3D-библиотеку. Проверьте интернет-соединение и обновите страницу.'}},12000)})();
+(()=>{const f=document.getElementById('model-fallback');if(!f)return;setTimeout(()=>{if(f.textContent.includes('Загрузка 3D-модели')){f.style.display='block';f.textContent='Загрузка 3D-модели занимает больше времени. Проверьте соединение и подождите ещё немного.'}},25000)})();
 </script>
 
 <script>
