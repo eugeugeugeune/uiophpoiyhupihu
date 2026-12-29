@@ -772,4 +772,34 @@ a.contact-tile:hover{border-color:#f28a32;background:#f28a3212}
 (()=>{const modal=document.getElementById('contacts-modal');if(!modal)return;document.documentElement.appendChild(modal);const closeButton=modal.querySelector('.contacts-close');function open(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(location.hash==='#contact-details')history.replaceState(null,'',location.pathname+location.search)}document.querySelectorAll('.equipment-contacts-trigger').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();open();if(location.hash!=='#contact-details')history.replaceState(null,'','#contact-details')}));closeButton.addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()})})();
 </script> 
 <script id="equipment-lead-modal-handler">(()=>{const contacts=document.getElementById('contacts-modal'),lead=document.getElementById('lead-modal'),form=document.getElementById('lead');if(!contacts||!lead||!form)return;document.documentElement.appendChild(lead);const openButton=contacts.querySelector('.contacts-bottom .btn'),closeButton=lead.querySelector('.lead-modal-close'),status=lead.querySelector('#status');function openLead(){contacts.classList.remove('open');contacts.setAttribute('aria-hidden','true');lead.classList.add('open');lead.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>form.querySelector('input[name="name"]')?.focus({preventScroll:true}),80)}function closeLead(){lead.classList.remove('open');lead.setAttribute('aria-hidden','true');document.body.style.overflow=''}openButton?.addEventListener('click',e=>{e.preventDefault();openLead()});closeButton.addEventListener('click',closeLead);lead.addEventListener('click',e=>{if(e.target===lead)closeLead()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lead.classList.contains('open'))closeLead()});form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form),lines=['Заявка с сайта РемКранСервис','Имя: '+d.get('name'),'Телефон: '+d.get('phone'),'Тип техники: '+(d.get('type')||'не указан'),'Возраст: '+(d.get('age')||'не указан'),'Город / место нахождения: '+(d.get('city')||'не указан'),'Задача: '+(d.get('message')||'не указана')];status.textContent='Откроется Telegram с подготовленной заявкой. Проверьте текст и отправьте сообщение.';window.open('https://t.me/share/url?url=&text='+encodeURIComponent(lines.join('\n')),'_blank','noopener')})})();</script>
+<style id="final-mobile-audit-equipment-2026">
+/* Final phone audit: readable type, touch targets and modal form fit. */
+@media(max-width:850px){
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  header.top .brand>span{font-size:15px!important;line-height:1.25!important}
+  header.top .brand small{font-size:11px!important;line-height:1.35!important}
+  header.top .nav-right .btn{font-size:14px!important;line-height:1.25!important;min-height:46px!important;padding:10px 12px!important}
+  button,a.btn,input,select,textarea{touch-action:manipulation}
+  #lead-modal .form input,#lead-modal .form select,#lead-modal .form textarea{font-size:16px!important;min-height:48px}
+  .contacts-dialog,.lead-dialog{overscroll-behavior:contain}
+}
+@media(max-width:540px){
+  .wrap{max-width:100%!important}
+  header.top .brand>span{font-size:14px!important;line-height:1.25!important}
+  header.top .brand small{font-size:10px!important;line-height:1.3!important}
+  header.top .nav-right .btn{font-size:13px!important;min-height:44px!important;padding:9px 10px!important;max-width:124px!important}
+  .grid{grid-template-columns:minmax(0,1fr)!important}
+  .item,.visual,.cta-in{min-width:0!important;max-width:100%!important}
+  .contacts-dialog,.lead-dialog{width:100%!important;max-width:100%!important;max-height:calc(100dvh - 20px)!important;overflow-y:auto!important;padding:24px 16px 20px!important}
+  .contacts-grid,#lead-modal .form{grid-template-columns:minmax(0,1fr)!important}
+  .contacts-grid>* ,#lead-modal .form>*{min-width:0!important;grid-column:1!important}
+  .contacts-bottom{gap:12px!important}
+  .contacts-bottom .btn,#lead-modal .form .btn{width:100%!important;min-height:48px!important}
+}
+@media(max-width:370px){
+  header.top .brand>span{font-size:13px!important}
+  header.top .brand small{font-size:9px!important}
+  header.top .nav-right .btn{font-size:12px!important;max-width:112px!important;padding:8px!important}
+}
+</style>
 </body></html>
