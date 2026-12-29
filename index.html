@@ -1447,6 +1447,75 @@ const same=dest.pathname===location.pathname&&dest.search===location.search;if(s
 event.preventDefault();if(navigating)return;navigating=true;document.body.classList.add('page-leaving');window.setTimeout(()=>{location.href=dest.href},720)});
 window.addEventListener('pageshow',()=>{document.body.classList.remove('page-leaving');navigating=false})})();
 </script>
+<style id="mobile-compatibility-final">
+/* Consolidated mobile rules: override legacy size conflicts and protect touch layouts. */
+html,body{max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video,canvas{max-width:100%}
+@media(max-width:850px){
+ body{font-size:16px!important;line-height:1.7!important}
+ header.top .nav{min-height:62px!important;height:auto!important;gap:10px!important}
+ header.top .brand>span{font-size:14px!important;line-height:1.2!important}
+ header.top .brand small{font-size:10px!important;line-height:1.3!important;letter-spacing:.04em!important}
+ header.top .nav-right .btn{font-size:14px!important;min-height:44px!important;padding:10px 12px!important;white-space:normal!important}
+ .hero p,.section-head p,.manifesto p,.quote p,.request-guide-copy p,.step p,.contact-item strong{font-size:15px!important;line-height:1.7!important}
+ .compact-services .service-copy h3{font-size:16px!important;line-height:1.35!important}
+ .compact-services .service-copy p{font-size:14px!important;line-height:1.55!important}
+ .competencies-foot,.meta span,.ticker{font-size:13px!important;line-height:1.5!important}
+ .crane-layout .part-intro>span,.crane-layout .part-note{font-size:14px!important;line-height:1.65!important}
+ .crane-layout .part-button{font-size:14px!important;line-height:1.35!important;min-height:46px!important}
+ .crane-stage .stage-label,.crane-stage .studio-mode{font-size:14px!important}
+ .crane-stage .model-choice{font-size:15px!important;min-height:52px!important}
+ .crane-stage .stage-actions button{min-height:48px!important;font-size:15px!important}
+ .crane-stage .camera-tools button{min-width:44px!important;min-height:44px!important}
+}
+@media(max-width:540px){
+ .wrap,.hero-inner{width:calc(100% - 28px)!important;max-width:none!important}
+ header.top .nav{gap:7px!important;min-height:62px!important;padding:8px 0!important}
+ header.top .brand{gap:6px!important;flex:1 1 0!important;min-width:0!important}
+ header.top .brand-logo{width:32px!important;height:32px!important;flex:0 0 32px!important}
+ header.top .brand>span{font-size:12px!important;line-height:1.2!important}
+ header.top .brand small{font-size:9px!important;line-height:1.25!important;letter-spacing:.025em!important}
+ header.top .nav-right{flex:0 0 auto!important;margin-left:auto!important}
+ header.top .nav-right .btn{max-width:116px!important;min-width:0!important;min-height:44px!important;padding:8px 9px!important;font-size:12px!important;line-height:1.2!important}
+ .hero h1{font-size:clamp(38px,10.5vw,52px)!important;line-height:1.06!important}
+ .hero p,.section-head p,.manifesto p,.quote p,.request-guide-copy p,.step p,.contact-item strong{font-size:15px!important;line-height:1.7!important}
+ .compact-services .service-copy h3{font-size:15px!important}
+ .compact-services .service-copy p{font-size:14px!important;line-height:1.55!important}
+ .competencies-foot,.meta span,.ticker{font-size:12px!important}
+ .crane-stage{height:auto!important;min-height:700px!important}
+ #crane-view{min-height:100%!important}
+ .crane-stage .model-selector{top:154px!important;left:10px!important;right:10px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .crane-stage .model-choice{min-height:54px!important;padding:9px 7px!important;font-size:14px!important;line-height:1.3!important}
+ .crane-stage .camera-tools{top:100px!important;right:10px!important}
+ .crane-stage .camera-tools button{width:44px!important;height:44px!important}
+ .crane-stage .stage-actions{left:10px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;gap:8px!important}
+ .crane-stage .stage-actions button{min-height:48px!important;font-size:14px!important;padding:9px 8px!important}
+ .crane-stage .stage-hint{left:12px!important;right:12px!important;bottom:72px!important;font-size:13px!important;line-height:1.4!important}
+ .crane-stage .part-tooltip{position:absolute!important;left:10px!important;right:10px!important;top:auto!important;bottom:78px!important;width:auto!important;max-width:none!important;max-height:42%!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:14px!important}
+ .crane-stage .part-tooltip strong{font-size:19px!important;line-height:1.25!important}
+ .crane-stage .part-tooltip p{font-size:14px!important;line-height:1.55!important}
+ .crane-stage .part-tooltip small,.crane-stage .part-tooltip .tooltip-kicker{font-size:13px!important}
+ .crane-stage:has(.part-tooltip.visible) .stage-hint{opacity:0!important;pointer-events:none!important}
+ .crane-layout .part-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .crane-layout .part-button{min-height:48px!important;padding:9px!important;font-size:14px!important}
+ .crane-layout .part-button b{font-size:13px!important}
+ .crane-layout .part-intro>span,.crane-layout .part-note{font-size:14px!important;line-height:1.65!important}
+ .detail-card,.lead-dialog{max-height:85dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+ #contact .form input,#contact .form textarea,#contact .form select{font-size:16px!important}
+ .foot,.footer{font-size:13px!important;line-height:1.6!important}
+}
+@media(max-width:370px){
+ header.top .brand>span{font-size:11px!important}
+ header.top .brand small{display:none!important}
+ header.top .nav-right .btn{max-width:104px!important;font-size:11px!important}
+ .crane-layout .part-list{grid-template-columns:1fr!important}
+ .crane-stage .model-choice{font-size:13px!important}
+}
+@media(hover:none) and (max-width:850px){
+ .service:hover,.item:hover,.photo-card:hover img{transform:none!important}
+ .crane-stage button,.part-button,.model-choice{touch-action:manipulation}
+}
+</style>
 </body></html>
 <style id="hide-dimension-overlay">
 /* Hide the engineering dimensions readout from the 3D viewport, including fullscreen. */
