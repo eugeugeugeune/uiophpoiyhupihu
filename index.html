@@ -308,6 +308,13 @@ p,li{line-height:1.72}
  .ticker-in>div{font-size:11px!important;white-space:normal!important;line-height:1.35!important}
 }
 
+
+/* Header phone number */
+.nav-right{display:flex;align-items:center;gap:22px;flex-shrink:0}
+.header-phone{display:inline-flex;align-items:center;gap:8px;color:#f4f2e9!important;font-size:15px!important;font-weight:800!important;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+.header-phone:before{content:"☎";color:var(--lime);font-size:15px}
+@media(max-width:850px){.header-phone{font-size:13px!important}.nav-right{gap:12px}.phone{display:inline-flex!important}}
+@media(max-width:540px){.header-phone{font-size:11px!important}.header-phone:before{font-size:12px}.nav-right .btn{padding:10px 11px;font-size:9px!important}}
 </style>
 </head>
 <body>
@@ -339,7 +346,7 @@ p,li{line-height:1.72}
 <header class="top"><div class="wrap nav">
 <a class="brand" href="#top"><img class="brand-logo" src="https://static.tildacdn.com/tild6334-3733-4366-b838-323164656463/photo.png" alt="Логотип РемКранСервис"><span>РЕМКРАНСЕРВИС<small>ИНЖЕНЕРИЯ НАДЁЖНОСТИ</small></span></a>
 <nav class="links"><a href="#services">Направления</a><a href="equipment.html">С чем работаем</a><a href="#approach">Подход</a><a href="#process">Как работаем</a><a href="#model">Устройство крана</a><a href="#contact">Контакты</a></nav>
-<div class="nav-right"><a class="phone" href="#contact">Связаться с инженером</a><a class="btn" href="#contact">Оставить заявку <span>↗</span></a></div>
+<div class="nav-right"><a class="phone header-phone" href="tel:+79286091640">+7 (928) 609-16-40</a><a class="btn" href="#contact">Оставить заявку <span>↗</span></a></div>
 </div></header>
 <div class="detail-modal" id="competency-modal" aria-hidden="true"><div class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button class="detail-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">Компетенции РемКранСервис</div><h2 id="detail-title"></h2><p id="detail-description"></p><ul id="detail-list"></ul><div class="detail-actions"><a class="btn" id="detail-apply" href="#contact">Оставить заявку ↗</a><button class="btn dark" id="detail-dismiss" type="button">Закрыть</button></div></div></div>
 <div class="practice-modal" id="practice-modal" aria-hidden="true"><div class="practice-dialog" role="dialog" aria-modal="true" aria-labelledby="practice-title"><button class="practice-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">Практика и техника · РемКранСервис</div><h2 id="practice-title"></h2><p id="practice-description"></p><div class="practice-note"><span>НАПРАВЛЕНИЯ РАБОТЫ</span><strong id="practice-focus"></strong></div><div class="detail-actions"><a class="btn" id="practice-contact" href="#contact">Обсудить похожую задачу ↗</a><button class="btn dark" id="practice-dismiss" type="button">Закрыть</button></div></div></div>
