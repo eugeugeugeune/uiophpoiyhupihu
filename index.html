@@ -1328,3 +1328,8 @@ modal.querySelector('.practice-close').addEventListener('click',close);document.
 }
 </style>
 </body></html>
+<style id="hide-dimension-overlay">
+/* Hide the engineering dimensions readout from the 3D viewport, including fullscreen. */
+.crane-stage .studio-readout{display:none!important}
+.crane-stage:fullscreen .studio-readout{display:none!important}
+</style>
