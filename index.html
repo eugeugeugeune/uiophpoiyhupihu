@@ -782,6 +782,18 @@ body{
  overscroll-behavior-y:auto!important;
 }
 </style>
+<style id="repair-all-detail-dialogs">
+/* Detail dialogs must live above the animated page/body stacking context. */
+#competency-modal,#practice-modal{
+ position:fixed!important;inset:0!important;z-index:2147483000!important;
+ pointer-events:none!important;
+}
+#competency-modal.open,#practice-modal.open{pointer-events:auto!important}
+#competency-modal .detail-card,#practice-modal .practice-dialog{pointer-events:auto!important;position:relative!important;z-index:1!important}
+.service,.practice-card{position:relative!important;z-index:3!important;pointer-events:auto!important;cursor:pointer!important}
+#competency-modal .detail-close,#competency-modal #detail-dismiss,
+#practice-modal .practice-close,#practice-modal #practice-dismiss{pointer-events:auto!important;cursor:pointer!important}
+</style>
 </head>
 <body>
 
@@ -1394,6 +1406,8 @@ const details=[
 ["Крепления башенных кранов","Проектируем и производим крепления башенных кранов под конкретную техническую задачу.",["Сбор исходных данных по крану и объекту","Проработка конструкции крепления","Согласование проектного решения и изготовления"]]
 ];
 const modal=document.getElementById('competency-modal'),title=document.getElementById('detail-title'),desc=document.getElementById('detail-description'),list=document.getElementById('detail-list');
+/* Place detail dialog outside the animated body stacking context. */
+document.documentElement.appendChild(modal);
 function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
 document.querySelectorAll('.service').forEach((card,i)=>{card.setAttribute('tabindex','0');card.setAttribute('role','button');card.setAttribute('aria-haspopup','dialog');card.addEventListener('click',()=>open(i));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}})});
 function open(i){const d=details[i];if(!d)return;title.textContent=d[0];desc.textContent=d[1];list.replaceChildren(...d[2].map(t=>{const li=document.createElement('li');li.textContent=t;return li}));modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('detail-apply').onclick=(e)=>{e.preventDefault();e.stopPropagation();const field=document.querySelector('#lead [name="message"]');if(field){field.value='Интересует услуга: '+d[0]+'. ';}close();if(window.openLeadModal)window.openLeadModal();setTimeout(()=>field&&field.focus({preventScroll:true}),120)}}
@@ -1414,6 +1428,8 @@ const items=[
 {title:'Спецтехника и подъёмные механизмы',description:'Помимо кранов, компания рассматривает задачи по подъёмникам, автовышкам, гидравлическим установкам и другой специализированной технике. Возможность выполнения конкретных работ подтверждается после уточнения модели и технической задачи.',focus:'Гидравлика, подъёмные механизмы, приборы безопасности, радиоуправление и технические консультации.'}
 ];
 const modal=document.getElementById('practice-modal');if(!modal)return;
+/* Keep practice detail dialog above all page layers and independently clickable. */
+document.documentElement.appendChild(modal);
 const close=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''};
 function open(i){const item=items[i];if(!item)return;document.getElementById('practice-title').textContent=item.title;document.getElementById('practice-description').textContent=item.description;document.getElementById('practice-focus').textContent=item.focus;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
 document.querySelectorAll('.practice-card').forEach(card=>{const activate=()=>open(Number(card.dataset.practice));card.addEventListener('click',activate);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}})});
