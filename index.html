@@ -147,6 +147,23 @@ body:has(.crane-descent) main,body:has(.crane-descent) footer{position:relative;
 @media(max-width:850px){.request-guide-grid{grid-template-columns:1fr;gap:30px}.request-guide-copy>p{max-width:600px}.hero-visual{right:-8%;width:58%;opacity:.9}}
 @media(max-width:600px){.request-guide{padding:62px 0}.request-guide-grid{gap:26px}.request-guide-panel{padding:19px 17px}.request-point{padding:14px 0}.request-point strong{font-size:13px}.request-point small{font-size:9px}.hero-visual{right:-28%;top:16%;width:85%;height:72%;opacity:.38}.hero-visual img{animation:crane-float 9s ease-in-out infinite}.hero:after{background:linear-gradient(90deg,#191c1af5 0%,#191c1ad9 50%,#191c1a70 100%)}}
 @media(prefers-reduced-motion:reduce){.hero-visual img,.hero-visual:before,.hero-visual:after{animation:none!important}}
+
+/* Clickable practice gallery */
+.practice-card{cursor:pointer;outline:none}
+.practice-card:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.photo-card figcaption{display:flex;align-items:center;gap:12px;right:18px;justify-content:space-between}
+.photo-card figcaption span{color:var(--lime);font-size:18px;opacity:.85;transition:transform .2s}
+.practice-card:hover figcaption span{transform:translate(3px,-3px)}
+.practice-modal{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:22px;background:#080a09d9;backdrop-filter:blur(12px)}
+.practice-modal.open{display:flex}
+.practice-dialog{width:min(650px,100%);background:linear-gradient(145deg,#29312c,#1c211e);border:1px solid #f28a3280;box-shadow:0 30px 100px #000b;padding:clamp(26px,5vw,48px);position:relative}
+.practice-dialog h2{font:700 clamp(32px,5vw,48px)/1.02 'Space Grotesk';letter-spacing:-.06em;margin:22px 35px 16px 0}
+.practice-dialog>p{color:#c1c9c2;font-size:14px;line-height:1.75;max-width:540px}
+.practice-close{position:absolute;right:18px;top:14px;background:none;border:0;color:#f3f4ef;font-size:30px;cursor:pointer}
+.practice-note{margin-top:28px;padding:18px 20px;background:#f28a3210;border-left:2px solid var(--lime);display:grid;gap:7px}
+.practice-note span{font-size:9px;color:var(--lime);font-weight:800;letter-spacing:.16em}
+.practice-note strong{font:600 14px/1.5 Manrope;color:#e8ede8}
+@media(max-width:540px){.practice-modal{padding:12px}.practice-dialog{padding:26px 20px}.practice-dialog>p{font-size:13px}}
 </style>
 </head>
 <body>
@@ -181,6 +198,7 @@ body:has(.crane-descent) main,body:has(.crane-descent) footer{position:relative;
 <div class="nav-right"><a class="phone" href="#contact">Связаться с инженером</a><a class="btn" href="#contact">Оставить заявку <span>↗</span></a></div>
 </div></header>
 <div class="detail-modal" id="competency-modal" aria-hidden="true"><div class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button class="detail-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">Компетенции РемКранСервис</div><h2 id="detail-title"></h2><p id="detail-description"></p><ul id="detail-list"></ul><div class="detail-actions"><a class="btn" id="detail-apply" href="#contact">Оставить заявку ↗</a><button class="btn dark" id="detail-dismiss" type="button">Закрыть</button></div></div></div>
+<div class="practice-modal" id="practice-modal" aria-hidden="true"><div class="practice-dialog" role="dialog" aria-modal="true" aria-labelledby="practice-title"><button class="practice-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">Практика и техника · РемКранСервис</div><h2 id="practice-title"></h2><p id="practice-description"></p><div class="practice-note"><span>НАПРАВЛЕНИЯ РАБОТЫ</span><strong id="practice-focus"></strong></div><div class="detail-actions"><a class="btn" id="practice-contact" href="#contact">Обсудить похожую задачу ↗</a><button class="btn dark" id="practice-dismiss" type="button">Закрыть</button></div></div></div>
 <main id="top">
 <section class="hero"><div class="wrap"><div class="hero-inner">
 <div class="eyebrow">Сервис грузоподъёмной техники · Таганрог</div>
@@ -193,9 +211,9 @@ body:has(.crane-descent) main,body:has(.crane-descent) footer{position:relative;
 <section class="photo-showcase" aria-label="Техника и работы РемКранСервис"><div class="wrap">
 <div class="photo-showcase-head"><div><div class="eyebrow">Практика и техника</div><h2>Работаем с реальным<br>оборудованием.</h2></div><span>Фотографии с официального сайта компании</span></div>
 <div class="photo-grid">
-<figure class="photo-card photo-card-large"><img src="https://thb.tildacdn.com/tild6635-6431-4136-a536-303536366564/-/resize/1000x/71.png" alt="Грузоподъёмная техника" loading="lazy"><figcaption>Грузоподъёмная техника</figcaption></figure>
-<figure class="photo-card"><img src="https://thb.tildacdn.com/tild3531-3663-4665-a464-356363363237/-/resize/800x/81.png" alt="Ремонт и сервис техники" loading="lazy"><figcaption>Ремонт и сервис</figcaption></figure>
-<figure class="photo-card"><img src="https://thb.tildacdn.com/tild3538-3330-4466-b636-653737643733/-/resize/800x/3.png" alt="Спецтехника и подъёмные механизмы" loading="lazy"><figcaption>Спецтехника и механизмы</figcaption></figure>
+<figure class="photo-card photo-card-large practice-card" tabindex="0" role="button" aria-haspopup="dialog" data-practice="0"><img src="https://thb.tildacdn.com/tild6635-6431-4136-a536-303536366564/-/resize/1000x/71.png" alt="Грузоподъёмная техника" loading="lazy"><figcaption>Грузоподъёмная техника <span>↗</span></figcaption></figure>
+<figure class="photo-card practice-card" tabindex="0" role="button" aria-haspopup="dialog" data-practice="1"><img src="https://thb.tildacdn.com/tild3531-3663-4665-a464-356363363237/-/resize/800x/81.png" alt="Ремонт и сервис техники" loading="lazy"><figcaption>Ремонт и сервис <span>↗</span></figcaption></figure>
+<figure class="photo-card practice-card" tabindex="0" role="button" aria-haspopup="dialog" data-practice="2"><img src="https://thb.tildacdn.com/tild3538-3330-4466-b636-653737643733/-/resize/800x/3.png" alt="Спецтехника и подъёмные механизмы" loading="lazy"><figcaption>Спецтехника и механизмы <span>↗</span></figcaption></figure>
 </div></div></section>
 <section class="section competencies" id="services"><div class="wrap">
 <div class="section-head"><div><div class="eyebrow">Компетенции</div><h2>Вся экспертиза.<br><span class="accent-text">В одном месте.</span></h2></div><p>От диагностики и ремонта до инженерных решений, безопасности и оснащения. Выберите направление — откроем подробности и поможем оформить заявку.</p></div>
@@ -382,5 +400,20 @@ modal.querySelector('.detail-close').addEventListener('click',close);document.ge
 <script>
 /* If a remote 3D library cannot be reached, show a useful error instead of an endless loader. */
 (()=>{const f=document.getElementById('model-fallback');if(!f)return;setTimeout(()=>{if(f.textContent.includes('Загрузка 3D-модели')){f.style.display='block';f.textContent='Не удалось подключить 3D-библиотеку. Проверьте интернет-соединение и обновите страницу.'}},12000)})();
+</script>
+
+<script>
+(()=>{
+const items=[
+{title:'Грузоподъёмная техника',description:'РемКранСервис работает с разными видами грузоподъёмного оборудования: от автомобильных кранов и кранов-манипуляторов до башенных, мостовых и козловых кранов. Для каждой машины состав работ определяется по её конструкции, состоянию и характеру задачи.',focus:'Диагностика узлов и механизмов, техническое обслуживание, ремонт и инженерная оценка состояния оборудования.'},
+{title:'Ремонт и сервис',description:'Сервис начинается с уточнения симптомов и условий эксплуатации. Специалисты помогают определить, какие узлы требуют внимания, согласовать формат диагностики и сформировать перечень необходимых работ до начала ремонта.',focus:'Поиск неисправностей, проверка механических и гидравлических систем, обслуживание и согласование ремонтных работ.'},
+{title:'Спецтехника и подъёмные механизмы',description:'Помимо кранов, компания рассматривает задачи по подъёмникам, автовышкам, гидравлическим установкам и другой специализированной технике. Возможность выполнения конкретных работ подтверждается после уточнения модели и технической задачи.',focus:'Гидравлика, подъёмные механизмы, приборы безопасности, радиоуправление и технические консультации.'}
+];
+const modal=document.getElementById('practice-modal');if(!modal)return;
+const close=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+function open(i){const item=items[i];if(!item)return;document.getElementById('practice-title').textContent=item.title;document.getElementById('practice-description').textContent=item.description;document.getElementById('practice-focus').textContent=item.focus;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+document.querySelectorAll('.practice-card').forEach(card=>{const activate=()=>open(Number(card.dataset.practice));card.addEventListener('click',activate);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}})});
+modal.querySelector('.practice-close').addEventListener('click',close);document.getElementById('practice-dismiss').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+})();
 </script>
 </body></html>
